@@ -1,0 +1,1274 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>GUROCare — AI Health Companion for DepEd Teachers</title>
+    <style>
+        :root {
+            --navy: #0a2540;
+            --blue: #1a56db;
+            --blue-light: #e8f0fe;
+            --teal: #0d9488;
+            --teal-light: #ccfbf1;
+            --gold: #d97706;
+            --gold-light: #fef3c7;
+            --red: #dc2626;
+            --red-light: #fee2e2;
+            --bg: #f1f5f9;
+            --surface: #ffffff;
+            --text: #0f172a;
+            --muted: #64748b;
+            --border: #e2e8f0;
+            --radius: 14px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background: #cbd5e1;
+            color: var(--text);
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        .app-shell {
+            width: 100%;
+            max-width: 440px;
+            height: 100vh;
+            max-height: 920px;
+            background: var(--bg);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--navy), var(--blue));
+            color: #fff;
+            padding: 14px 16px 12px;
+            flex-shrink: 0;
+        }
+
+        .header-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .brand-logo {
+            width: 36px;
+            height: 36px;
+            background: rgba(255, 255, 255, 0.16);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 18px;
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+        }
+
+        .brand-text h1 {
+            font-size: 17px;
+            font-weight: 800;
+            letter-spacing: 0.3px;
+            line-height: 1.1;
+        }
+
+        .brand-text span {
+            font-size: 11px;
+            opacity: 0.85;
+        }
+
+        .lang-pills {
+            display: flex;
+            gap: 5px;
+        }
+
+        .lang-btn {
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            color: #fff;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 4px 9px;
+            border-radius: 999px;
+            cursor: pointer;
+        }
+
+        .lang-btn.active {
+            background: #fff;
+            color: var(--navy);
+        }
+
+        .disclaimer-bar {
+            background: rgba(255, 255, 255, 0.12);
+            border-radius: 8px;
+            padding: 6px 10px;
+            font-size: 10.5px;
+            line-height: 1.3;
+            color: #e2e8f0;
+        }
+
+        /* Main Content Area */
+        .content {
+            flex: 1;
+            min-height: 0;
+            overflow-y: auto;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .view {
+            display: none;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .view.active {
+            display: flex;
+        }
+
+        #view-chat.active {
+            flex: 1;
+            min-height: 0;
+        }
+
+        /* Cards */
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 14px;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+        }
+
+        .teacher-card {
+            background: linear-gradient(135deg, #0d9488, #0f766e);
+            color: #fff;
+            border: none;
+        }
+
+        .teacher-card h2 {
+            font-size: 16px;
+            margin-bottom: 2px;
+        }
+
+        .teacher-card p {
+            font-size: 12px;
+            opacity: 0.92;
+        }
+
+        .section-title {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--navy);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Quick Checks Grid */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .quick-btn {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 13px 11px;
+            text-align: left;
+            cursor: pointer;
+            transition: transform 0.1s, border-color 0.2s;
+        }
+
+        .quick-btn:active {
+            transform: scale(0.97);
+        }
+
+        .quick-btn:hover {
+            border-color: var(--blue);
+        }
+
+        .quick-icon {
+            font-size: 21px;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        .quick-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text);
+            display: block;
+        }
+
+        .quick-sub {
+            font-size: 11px;
+            color: var(--muted);
+            margin-top: 2px;
+            display: block;
+        }
+
+        /* Chat View */
+        .chat-toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .ai-status {
+            font-size: 11px;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: var(--teal-light);
+            color: #0f766e;
+            cursor: pointer;
+            border: none;
+        }
+
+        .ai-status.missing {
+            background: var(--gold-light);
+            color: #92400e;
+        }
+
+        .toolbar-actions {
+            display: flex;
+            gap: 6px;
+        }
+
+        .mini-btn {
+            font-size: 11px;
+            font-weight: 600;
+            padding: 4px 9px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--navy);
+            cursor: pointer;
+        }
+
+        .chat-scroll {
+            flex: 1;
+            min-height: 0;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            padding: 4px 2px;
+        }
+
+        .msg {
+            max-width: 87%;
+            padding: 10px 13px;
+            border-radius: 14px;
+            font-size: 13.5px;
+            line-height: 1.48;
+            word-wrap: break-word;
+        }
+
+        .msg.bot {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            align-self: flex-start;
+            border-bottom-left-radius: 4px;
+        }
+
+        .msg.user {
+            background: var(--blue);
+            color: #fff;
+            align-self: flex-end;
+            border-bottom-right-radius: 4px;
+        }
+
+        .msg.error {
+            background: var(--red-light);
+            border: 1px solid #fecaca;
+            color: #991b1b;
+            align-self: flex-start;
+            font-size: 12.5px;
+        }
+
+        .msg.typing {
+            color: var(--muted);
+            font-style: italic;
+        }
+
+        .chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+
+        .chip {
+            background: var(--blue-light);
+            color: var(--blue);
+            border: 1px solid #bfdbfe;
+            border-radius: 999px;
+            padding: 6px 11px;
+            font-size: 11.5px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .chat-input-bar {
+            display: flex;
+            gap: 8px;
+            padding-top: 8px;
+            border-top: 1px solid var(--border);
+            background: var(--bg);
+            flex-shrink: 0;
+        }
+
+        .chat-input-bar input {
+            flex: 1;
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            padding: 10px 14px;
+            font-size: 13px;
+            outline: none;
+            background: #fff;
+        }
+
+        .chat-input-bar input:focus {
+            border-color: var(--blue);
+        }
+
+        .icon-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: none;
+            background: var(--navy);
+            color: #fff;
+            font-size: 16px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .icon-btn.primary {
+            background: var(--blue);
+        }
+
+        .icon-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .icon-btn.listening {
+            background: var(--red);
+        }
+
+        /* Risk Badges */
+        .badge {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 3px 9px;
+            border-radius: 999px;
+            margin-bottom: 6px;
+        }
+
+        .badge.low {
+            background: var(--teal-light);
+            color: #0f766e;
+        }
+
+        .badge.mod {
+            background: var(--gold-light);
+            color: #92400e;
+        }
+
+        .badge.high {
+            background: var(--red-light);
+            color: #991b1b;
+        }
+
+        /* Form Controls */
+        .field {
+            margin-bottom: 10px;
+        }
+
+        .field label {
+            display: block;
+            font-size: 11.5px;
+            font-weight: 700;
+            color: var(--muted);
+            margin-bottom: 4px;
+        }
+
+        .field input,
+        .field select,
+        .field textarea {
+            width: 100%;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 9px 11px;
+            font-size: 13px;
+            background: #f8fafc;
+            outline: none;
+        }
+
+        .field input:focus,
+        .field select:focus {
+            border-color: var(--blue);
+            background: #fff;
+        }
+
+        .hint-text {
+            font-size: 11px;
+            color: var(--muted);
+            line-height: 1.4;
+            margin-top: 6px;
+        }
+
+        .btn-primary {
+            width: 100%;
+            background: var(--blue);
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            padding: 11px;
+            font-size: 13.5px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .btn-secondary {
+            background: var(--blue-light);
+            color: var(--blue);
+            border: 1px solid #bfdbfe;
+            border-radius: 8px;
+            padding: 6px 10px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+
+        /* History List */
+        .history-item {
+            border-left: 4px solid var(--blue);
+            padding-left: 12px;
+        }
+
+        .history-item h4 {
+            font-size: 13.5px;
+            margin-bottom: 2px;
+        }
+
+        .history-item p {
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        /* Bottom Navigation */
+        .bottom-nav {
+            height: 62px;
+            background: var(--surface);
+            border-top: 1px solid var(--border);
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            flex-shrink: 0;
+        }
+
+        .nav-btn {
+            background: none;
+            border: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--muted);
+            cursor: pointer;
+        }
+
+        .nav-btn.active {
+            color: var(--blue);
+        }
+
+        .nav-btn span.ico {
+            font-size: 18px;
+        }
+
+        /* Modal */
+        .modal-bg {
+            position: absolute;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.55);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            z-index: 20;
+        }
+
+        .modal-bg.open {
+            display: flex;
+        }
+
+        .modal {
+            background: #fff;
+            border-radius: 16px;
+            padding: 16px;
+            width: 100%;
+            max-height: 82%;
+            overflow-y: auto;
+        }
+
+        .modal pre {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 10px;
+            font-size: 12px;
+            line-height: 1.45;
+            white-space: pre-wrap;
+            margin: 10px 0;
+        }
+
+        .toast {
+            position: absolute;
+            bottom: 72px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--navy);
+            color: #fff;
+            font-size: 12px;
+            padding: 8px 14px;
+            border-radius: 999px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s;
+            z-index: 30;
+        }
+
+        .toast.show {
+            opacity: 1;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="app-shell">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-top">
+                <div class="brand">
+                    <div class="brand-logo">G</div>
+                    <div class="brand-text">
+                        <h1>GUROCare</h1>
+                        <span>AI Health Companion for DepEd Teachers</span>
+                    </div>
+                </div>
+                <div class="lang-pills">
+                    <button class="lang-btn active" onclick="setLang('en', this)">EN</button>
+                    <button class="lang-btn" onclick="setLang('fil', this)">FIL</button>
+                    <button class="lang-btn" onclick="setLang('ceb', this)">CEB</button>
+                </div>
+            </div>
+            <div class="disclaimer-bar">
+                GUROCare does not replace doctors, diagnose diseases, or prescribe medications. It helps teachers make
+                informed care decisions.
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="content">
+            <!-- HOME VIEW -->
+            <section id="view-home" class="view active">
+                <div class="card teacher-card">
+                    <h2 id="greetingText">Good day, Ma'am Maria Santos</h2>
+                    <p id="schoolSubtitle">Maigo National High School • Lanao del Norte</p>
+                </div>
+
+                <div class="section-title">Occupational Quick-Checks</div>
+                <div class="grid-2">
+                    <button class="quick-btn" onclick="startQuickCheck('Headaches and dizziness since yesterday')">
+                        <span class="quick-icon">🤕</span>
+                        <span class="quick-title">Headache &amp; Dizziness</span>
+                        <span class="quick-sub">Check BP / fatigue risk</span>
+                    </button>
+                    <button class="quick-btn" onclick="startQuickCheck('Voice fatigue and sore throat after teaching')">
+                        <span class="quick-icon">🗣️</span>
+                        <span class="quick-title">Voice Strain</span>
+                        <span class="quick-sub">Extended instruction</span>
+                    </button>
+                    <button class="quick-btn"
+                        onclick="startQuickCheck('Back pain and tired legs from prolonged standing')">
+                        <span class="quick-icon">🧍</span>
+                        <span class="quick-title">Physical Strain</span>
+                        <span class="quick-sub">Prolonged standing</span>
+                    </button>
+                    <button class="quick-btn" onclick="startQuickCheck('Heavy work-related stress and poor sleep')">
+                        <span class="quick-icon">😓</span>
+                        <span class="quick-title">Work Stress</span>
+                        <span class="quick-sub">Admin &amp; teaching load</span>
+                    </button>
+                </div>
+
+                <div class="card">
+                    <div class="section-title" style="margin-bottom:6px;">Active Health Context</div>
+                    <p id="homeProfileSummary" style="font-size:12.5px; color:var(--muted); line-height:1.45;"></p>
+                    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                        <button class="btn-secondary" onclick="switchTab('profile')">Edit Health Profile</button>
+                        <button class="btn-secondary" id="homeAiSetupBtn" onclick="openAiSettings()">Configure Gemini
+                            AI</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CHAT VIEW -->
+            <section id="view-chat" class="view">
+                <div class="chat-toolbar">
+                    <button class="ai-status missing" id="aiStatusPill" onclick="openAiSettings()">⚠ Add Gemini API
+                        Key</button>
+                    <div class="toolbar-actions">
+                        <button class="mini-btn" onclick="saveCurrentAssessment()">Save Summary</button>
+                        <button class="mini-btn" onclick="resetChat()">New Chat</button>
+                    </div>
+                </div>
+
+                <div class="chat-scroll" id="chatBox"></div>
+                <div class="chips" id="chatChips"></div>
+
+                <div class="chat-input-bar">
+                    <button class="icon-btn" id="micBtn" title="Voice Input" onclick="triggerVoice()">🎤</button>
+                    <input type="text" id="chatInput" placeholder="Describe your symptoms..."
+                        onkeydown="if(event.key==='Enter') sendMessage()" />
+                    <button class="icon-btn primary" id="sendBtn" title="Send" onclick="sendMessage()">➤</button>
+                </div>
+            </section>
+
+            <!-- HISTORY VIEW -->
+            <section id="view-history" class="view">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <div class="section-title">Assessment History</div>
+                    <button class="mini-btn" onclick="clearHistory()">Clear</button>
+                </div>
+                <div id="historyList" style="display:flex; flex-direction:column; gap:10px;"></div>
+            </section>
+
+            <!-- PROFILE & AI SETTINGS VIEW -->
+            <section id="view-profile" class="view">
+                <div class="card" id="aiSettingsCard">
+                    <div class="section-title" style="margin-bottom:10px;">Gemini AI Settings</div>
+                    <div class="field">
+                        <label>Gemini API Key (stored only on this device)</label>
+                        <input type="password" id="aiApiKey" placeholder="Paste key from Google AI Studio..."
+                            autocomplete="off" />
+                    </div>
+                    <div class="field">
+                        <label>Model</label>
+                        <select id="aiModel">
+                            <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (Fastest / Lowest Cost)</option>
+                            <option value="gemini-3.8-flash">gemini-3.8-flash (Balanced)</option>
+                            <option value="gemini-4-hydrogen">gemini-4-hydrogen (Strongest Free Tier)</option>
+                        </select>
+                    </div>
+                    <button class="btn-primary" onclick="saveAiConfig()">Save AI Settings</button>
+                    <p class="hint-text">
+                        Get a key from Google AI Studio (aistudio.google.com). Never hardcode a production key inside a
+                        distributed APK—for public rollout, move this request to a backend server.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <div class="section-title" style="margin-bottom:10px;">My Health Profile (Authorized)</div>
+                    <div class="field">
+                        <label>Full Name</label>
+                        <input type="text" id="profName" />
+                    </div>
+                    <div class="field">
+                        <label>School / Division</label>
+                        <input type="text" id="profSchool" />
+                    </div>
+                    <div class="field">
+                        <label>Previous Diagnoses</label>
+                        <input type="text" id="profDiag" placeholder="e.g., Hypertension" />
+                    </div>
+                    <div class="field">
+                        <label>Current Medications</label>
+                        <input type="text" id="profMeds" placeholder="e.g., Amlodipine 5 mg" />
+                    </div>
+                    <div class="field">
+                        <label>Allergies</label>
+                        <input type="text" id="profAllergies" placeholder="e.g., None" />
+                    </div>
+                    <div class="field">
+                        <label>Recent Lab Tests</label>
+                        <input type="text" id="profLabs" placeholder="e.g., Blood Chemistry (2024)" />
+                    </div>
+                    <div class="field">
+                        <label>Family History</label>
+                        <input type="text" id="profFamily" placeholder="e.g., Hypertension" />
+                    </div>
+                    <button class="btn-primary" onclick="saveProfile()">Save Health Profile</button>
+                </div>
+            </section>
+        </main>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <button class="nav-btn active" data-tab="home" onclick="switchTab('home')">
+                <span class="ico">🏠</span><span>Home</span>
+            </button>
+            <button class="nav-btn" data-tab="chat" onclick="switchTab('chat')">
+                <span class="ico">💬</span><span>Chat</span>
+            </button>
+            <button class="nav-btn" data-tab="history" onclick="switchTab('history')">
+                <span class="ico">📋</span><span>History</span>
+            </button>
+            <button class="nav-btn" data-tab="profile" onclick="switchTab('profile')">
+                <span class="ico">👤</span><span>Profile</span>
+            </button>
+        </nav>
+
+        <!-- Summary Modal -->
+        <div class="modal-bg" id="summaryModal">
+            <div class="modal">
+                <div class="section-title">Pre-Consultation Summary</div>
+                <pre id="modalText"></pre>
+                <div style="display:flex; gap:8px;">
+                    <button class="btn-primary" onclick="copySummary()">Copy Summary</button>
+                    <button class="btn-secondary" style="margin:0; padding:0 14px;"
+                        onclick="closeModal()">Close</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="toast" id="toast"></div>
+    </div>
+
+    <script>
+        const GEMINI_ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/interactions";
+
+        const defaultProfile = {
+            name: "Ma'am Maria Santos",
+            school: "Maigo National High School, Lanao del Norte",
+            diagnoses: "Hypertension",
+            meds: "Amlodipine 5 mg",
+            allergies: "None",
+            labs: "Blood Chemistry (2024)",
+            family: "Hypertension"
+        };
+
+        const defaultAiConfig = {
+            apiKey: "",
+            model: "gemini-3.5-flash-lite"
+        };
+
+        const i18n = {
+            en: {
+                name: "English",
+                greeting: (n) => `Good day, ${n}`,
+                welcome: "Hello! I'm GUROCare, powered by Gemini AI. How are you feeling today? Describe your symptoms or tap an option below.",
+                placeholder: "Describe your symptoms...",
+                chips: ["Headache & dizziness", "Voice fatigue", "Back pain from standing", "Work-related stress"]
+            },
+            fil: {
+                name: "Filipino (Tagalog)",
+                greeting: (n) => `Magandang araw, ${n}`,
+                welcome: "Kumusta! Ako si GUROCare (Gemini AI). Ano ang nararamdaman mo ngayon? Ilarawan ang iyong sintomas o pumili sa ibaba.",
+                placeholder: "Ilarawan ang iyong sintomas...",
+                chips: ["Sakit ng ulo at pagkahilo", "Paos / pagod ang boses", "Sakit ng likod", "Stress sa trabaho"]
+            },
+            ceb: {
+                name: "Cebuano (Bisaya)",
+                greeting: (n) => `Maayong adlaw, ${n}`,
+                welcome: "Kumusta! Ako si GUROCare (Gemini AI). Unsa imong gibati karon? Isulti imong sintomas o mopili sa ubos.",
+                placeholder: "Isulti imong sintomas...",
+                chips: ["Labad sa ulo ug pagkalipong", "Kapoy ang tingog / pagaw", "Sakit sa likod", "Stress sa trabaho"]
+            }
+        };
+
+        let lang = "en";
+        let previousInteractionId = null;
+        let sessionTranscript = [];
+        let lastRiskLevel = "mod";
+        let lastRiskLabel = "Pending Assessment";
+        let isSending = false;
+
+        // ---------- Storage Helpers ----------
+        function safeGet(key, fallback) {
+            try {
+                const raw = localStorage.getItem(key);
+                return raw ? JSON.parse(raw) : fallback;
+            } catch (e) {
+                return fallback;
+            }
+        }
+
+        function safeSet(key, val) {
+            try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) { }
+        }
+
+        function getProfile() { return safeGet("gurocare_profile", defaultProfile); }
+        function getAiConfig() { return safeGet("gurocare_ai_config", defaultAiConfig); }
+        function getHistory() { return safeGet("gurocare_history", []); }
+
+        function showToast(msg) {
+            const t = document.getElementById("toast");
+            t.textContent = msg;
+            t.classList.add("show");
+            setTimeout(() => t.classList.remove("show"), 2200);
+        }
+
+        // ---------- UI Formatting & Escaping ----------
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#39;");
+        }
+
+        function formatAiText(str) {
+            let safe = escapeHtml(str);
+            safe = safe.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+            safe = safe.replace(/^[\-*]\s+/gm, "• ");
+            safe = safe.replace(/(^|[^*])\*([^*\n]+)\*/g, "$1<em>$2</em>");
+            return safe.replace(/\n/g, "<br>");
+        }
+
+        // ---------- Profile & AI Config ----------
+        function saveAiConfig() {
+            const cfg = {
+                apiKey: document.getElementById("aiApiKey").value.trim(),
+                model: document.getElementById("aiModel").value
+            };
+            safeSet("gurocare_ai_config", cfg);
+            updateAiStatusUI();
+            showToast(cfg.apiKey ? "Gemini AI settings saved." : "API key cleared.");
+        }
+
+        function updateAiStatusUI() {
+            const cfg = getAiConfig();
+            const pill = document.getElementById("aiStatusPill");
+            const homeBtn = document.getElementById("homeAiSetupBtn");
+            if (cfg.apiKey) {
+                pill.textContent = `● ${cfg.model}`;
+                pill.classList.remove("missing");
+                homeBtn.textContent = `Gemini: ${cfg.model}`;
+            } else {
+                pill.textContent = "⚠ Add Gemini API Key";
+                pill.classList.add("missing");
+                homeBtn.textContent = "Configure Gemini AI";
+            }
+        }
+
+        function saveProfile() {
+            const p = {
+                name: document.getElementById("profName").value.trim() || defaultProfile.name,
+                school: document.getElementById("profSchool").value.trim() || defaultProfile.school,
+                diagnoses: document.getElementById("profDiag").value.trim() || "None",
+                meds: document.getElementById("profMeds").value.trim() || "None",
+                allergies: document.getElementById("profAllergies").value.trim() || "None",
+                labs: document.getElementById("profLabs").value.trim() || "None",
+                family: document.getElementById("profFamily").value.trim() || "None"
+            };
+            safeSet("gurocare_profile", p);
+            renderProfile();
+            showToast("Health profile saved locally.");
+        }
+
+        function renderProfile() {
+            const p = getProfile();
+            const cfg = getAiConfig();
+            document.getElementById("greetingText").textContent = i18n[lang].greeting(p.name);
+            document.getElementById("schoolSubtitle").textContent = p.school;
+            document.getElementById("homeProfileSummary").innerHTML =
+                `<strong>Diagnoses:</strong> ${escapeHtml(p.diagnoses)}<br>` +
+                `<strong>Medications:</strong> ${escapeHtml(p.meds)}<br>` +
+                `<strong>Allergies:</strong> ${escapeHtml(p.allergies)}`;
+
+            document.getElementById("profName").value = p.name;
+            document.getElementById("profSchool").value = p.school;
+            document.getElementById("profDiag").value = p.diagnoses;
+            document.getElementById("profMeds").value = p.meds;
+            document.getElementById("profAllergies").value = p.allergies;
+            document.getElementById("profLabs").value = p.labs;
+            document.getElementById("profFamily").value = p.family;
+
+            document.getElementById("aiApiKey").value = cfg.apiKey;
+            document.getElementById("aiModel").value = cfg.model || "gemini-3.5-flash-lite";
+            updateAiStatusUI();
+        }
+
+        function openAiSettings() {
+            switchTab("profile");
+            document.getElementById("aiSettingsCard").scrollIntoView({ behavior: "smooth" });
+            setTimeout(() => document.getElementById("aiApiKey").focus(), 300);
+        }
+
+        // ---------- Navigation & Language ----------
+        function setLang(code, btn) {
+            lang = code;
+            document.querySelectorAll(".lang-btn").forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+            document.getElementById("chatInput").placeholder = i18n[lang].placeholder;
+            renderProfile();
+            if (sessionTranscript.length === 0) resetChat();
+            else showToast(`Replies switched to ${i18n[lang].name}.`);
+        }
+
+        function switchTab(tab) {
+            document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+            document.getElementById(`view-${tab}`).classList.add("active");
+            document.querySelectorAll(".nav-btn").forEach(b => {
+                b.classList.toggle("active", b.dataset.tab === tab);
+            });
+            if (tab === "history") renderHistory();
+        }
+
+        // ---------- Chat UI ----------
+        function addMsg(content, sender, isHTML = false) {
+            const box = document.getElementById("chatBox");
+            const div = document.createElement("div");
+            div.className = `msg ${sender}`;
+            if (isHTML) div.innerHTML = content;
+            else div.textContent = content;
+            box.appendChild(div);
+            box.scrollTop = box.scrollHeight;
+            return div;
+        }
+
+        function setChips(items) {
+            const c = document.getElementById("chatChips");
+            c.innerHTML = "";
+            items.forEach(label => {
+                const b = document.createElement("button");
+                b.className = "chip";
+                b.textContent = label;
+                b.onclick = () => {
+                    document.getElementById("chatInput").value = label;
+                    sendMessage();
+                };
+                c.appendChild(b);
+            });
+        }
+
+        function resetChat() {
+            previousInteractionId = null;
+            sessionTranscript = [];
+            lastRiskLevel = "mod";
+            lastRiskLabel = "Pending Assessment";
+            document.getElementById("chatBox").innerHTML = "";
+            addMsg(i18n[lang].welcome, "bot");
+            setChips(i18n[lang].chips);
+        }
+
+        function startQuickCheck(text) {
+            switchTab("chat");
+            resetChat();
+            document.getElementById("chatInput").value = text;
+            sendMessage();
+        }
+
+        // ---------- Gemini Interactions API ----------
+        function buildSystemInstruction() {
+            const p = getProfile();
+            return [
+                "You are GUROCare, an AI-powered health triage companion for DepEd public school teachers in the Philippines.",
+                `Always respond in ${i18n[lang].name}, matching a warm, clear, concise tone suited for a mobile screen.`,
+                "SAFETY RULES:",
+                "- You do NOT replace doctors, diagnose diseases, or prescribe medications.",
+                "- Screen for red flags immediately (chest pain, trouble breathing, fainting, confusion, sudden weakness, slurred speech, severe headache with vision changes) and advise urgent medical evaluation right away.",
+                "- Consider the teacher's occupational context when relevant (prolonged standing, extended voice use, heavy teaching/administrative load, delayed consultations).",
+                "- Cross-reference the teacher's authorized health profile below.",
+                "CONVERSATION STYLE:",
+                "- Ask 1 to 2 brief, relevant follow-up questions at a time (duration, severity 1–10, associated symptoms) before giving a final triage summary.",
+                "- Keep replies compact (short paragraphs or bullet points).",
+                "- When you have enough information to give a triage assessment OR when you spot red flags, clearly state the risk level and recommended next steps (self-care, clinic/school nurse check, or urgent hospital care), and end your message with EXACTLY ONE tag on its own line: [[RISK:LOW]], [[RISK:MOD]], or [[RISK:HIGH]].",
+                "AUTHORIZED TEACHER HEALTH PROFILE:",
+                `- Name: ${p.name}`,
+                `- School: ${p.school}`,
+                `- Previous Diagnoses: ${p.diagnoses}`,
+                `- Current Medications: ${p.meds}`,
+                `- Allergies: ${p.allergies}`,
+                `- Recent Lab Tests: ${p.labs}`,
+                `- Family History: ${p.family}`
+            ].join("\n");
+        }
+
+        function extractInteractionText(data) {
+            if (Array.isArray(data.steps)) {
+                const parts = [];
+                for (const step of data.steps) {
+                    if (step && step.type === "model_output" && Array.isArray(step.content)) {
+                        for (const item of step.content) {
+                            if (item && item.type === "text" && item.text) {
+                                parts.push(item.text);
+                            }
+                        }
+                    }
+                }
+                if (parts.length) return parts.join("\n").trim();
+            }
+            if (typeof data.output_text === "string" && data.output_text.trim()) {
+                return data.output_text.trim();
+            }
+            if (Array.isArray(data.outputs)) {
+                const parts = data.outputs
+                    .filter(o => o && o.type === "text" && o.text)
+                    .map(o => o.text);
+                if (parts.length) return parts.join("\n").trim();
+            }
+            return "";
+        }
+
+        function parseRiskTag(text) {
+            const match = text.match(/\[\[RISK:(LOW|MOD|HIGH)\]\]/i);
+            const cleaned = text.replace(/\[\[RISK:(LOW|MOD|HIGH)\]\]/ig, "").trim();
+            if (!match) return { cleaned, risk: null };
+            const code = match[1].toLowerCase();
+            const labels = {
+                low: "Low Risk",
+                mod: "Moderate Risk",
+                high: "High Risk — Seek Urgent Care"
+            };
+            return { cleaned, risk: { level: code, label: labels[code] } };
+        }
+
+        async function sendMessage() {
+            if (isSending) return;
+            const input = document.getElementById("chatInput");
+            const text = input.value.trim();
+            if (!text) return;
+
+            const cfg = getAiConfig();
+            if (!cfg.apiKey) {
+                addMsg("Please add your Gemini API key in Profile → Gemini AI Settings first.", "error");
+                return;
+            }
+
+            input.value = "";
+            setChips([]);
+            addMsg(text, "user");
+            sessionTranscript.push({ role: "Teacher", text });
+
+            isSending = true;
+            document.getElementById("sendBtn").disabled = true;
+            const typingEl = addMsg("GUROCare AI is thinking...", "bot typing");
+
+            const payload = {
+                model: cfg.model || "gemini-3.5-flash-lite",
+                input: text,
+                system_instruction: buildSystemInstruction()
+            };
+            if (previousInteractionId) {
+                payload.previous_interaction_id = previousInteractionId;
+            }
+
+            try {
+                const res = await fetch(GEMINI_ENDPOINT, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "x-goog-api-key": cfg.apiKey
+                    },
+                    body: JSON.stringify(payload)
+                });
+
+                const data = await res.json().catch(() => ({}));
+                typingEl.remove();
+
+                if (!res.ok) {
+                    const msg = (data && data.error && data.error.message)
+                        ? data.error.message
+                        : `Request failed (HTTP ${res.status})`;
+                    addMsg(`Gemini API error: ${msg}`, "error");
+                    return;
+                }
+
+                if (data.id) {
+                    previousInteractionId = data.id;
+                }
+
+                const rawReply = extractInteractionText(data);
+                if (!rawReply) {
+                    addMsg("No text reply was returned by Gemini. Please try again.", "error");
+                    return;
+                }
+
+                const { cleaned, risk } = parseRiskTag(rawReply);
+                sessionTranscript.push({ role: "GUROCare AI", text: cleaned });
+
+                let html = "";
+                if (risk) {
+                    lastRiskLevel = risk.level;
+                    lastRiskLabel = risk.label;
+                    html += `<span class="badge ${risk.level}">${escapeHtml(risk.label)}</span><br>`;
+                }
+                html += formatAiText(cleaned);
+
+                if (risk) {
+                    html += `<br><button class="btn-secondary" onclick="saveCurrentAssessment()">Save &amp; View Clinic Summary</button>`;
+                }
+
+                addMsg(html, "bot", true);
+            } catch (err) {
+                typingEl.remove();
+                addMsg(`Network error: ${err.message || "Check your internet connection."}`, "error");
+            } finally {
+                isSending = false;
+                document.getElementById("sendBtn").disabled = false;
+                input.focus();
+            }
+        }
+
+        // ---------- Voice Input ----------
+        function triggerVoice() {
+            const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if (!SpeechRec) {
+                showToast("Voice input not supported in this browser.");
+                return;
+            }
+            const micBtn = document.getElementById("micBtn");
+            const rec = new SpeechRec();
+            rec.lang = lang === "fil" ? "fil-PH" : lang === "ceb" ? "ceb-PH" : "en-US";
+            rec.onstart = () => micBtn.classList.add("listening");
+            rec.onend = () => micBtn.classList.remove("listening");
+            rec.onerror = () => {
+                micBtn.classList.remove("listening");
+                showToast("Could not capture voice input.");
+            };
+            rec.onresult = (e) => {
+                document.getElementById("chatInput").value = e.results[0][0].transcript;
+            };
+            rec.start();
+        }
+
+        // ---------- History & Summary ----------
+        function saveCurrentAssessment() {
+            if (sessionTranscript.length === 0) {
+                showToast("Start a chat first to save a summary.");
+                return;
+            }
+            const firstUser = sessionTranscript.find(m => m.role === "Teacher");
+            const lastBot = [...sessionTranscript].reverse().find(m => m.role === "GUROCare AI");
+            const record = {
+                date: new Date().toLocaleString(),
+                symptom: firstUser ? firstUser.text : "Symptom check",
+                level: lastRiskLevel,
+                label: lastRiskLabel,
+                summary: lastBot ? lastBot.text : "Chat saved before triage completed.",
+                transcript: sessionTranscript.map(m => `${m.role}: ${m.text}`).join("\n\n")
+            };
+            const hist = getHistory();
+            hist.unshift(record);
+            safeSet("gurocare_history", hist);
+            showSummary(0);
+            showToast("Saved to History.");
+        }
+
+        function renderHistory() {
+            const list = document.getElementById("historyList");
+            const hist = getHistory();
+            if (!hist.length) {
+                list.innerHTML = `<div class="card"><p style="font-size:13px; color:var(--muted);">No assessments yet. Chat with GUROCare AI and tap "Save Summary".</p></div>`;
+                return;
+            }
+            list.innerHTML = hist.map((item, idx) => `
+      <div class="card history-item">
+        <span class="badge ${escapeHtml(item.level || "mod")}">${escapeHtml(item.label || "Assessment")}</span>
+        <h4>${escapeHtml(item.symptom)}</h4>
+        <p style="margin-top:3px; font-size:11px;">${escapeHtml(item.date)}</p>
+        <button class="btn-secondary" onclick="showSummary(${idx})">Pre-Consultation Summary</button>
+      </div>
+    `).join("");
+        }
+
+        function clearHistory() {
+            if (!getHistory().length) return;
+            safeSet("gurocare_history", []);
+            renderHistory();
+            showToast("History cleared.");
+        }
+
+        function showSummary(idx) {
+            const item = getHistory()[idx];
+            const p = getProfile();
+            if (!item) return;
+            document.getElementById("modalText").textContent =
+                `GUROCare Pre-Consultation Summary
+---------------------------------
+Patient: ${p.name}
+School: ${p.school}
+Date: ${item.date}
+
+Initial Concern: ${item.symptom}
+Triage Level: ${item.label}
+
+Authorized Health History
+- Diagnoses: ${p.diagnoses}
+- Medications: ${p.meds}
+- Allergies: ${p.allergies}
+- Recent Labs: ${p.labs}
+- Family History: ${p.family}
+
+Latest GUROCare Guidance
+${item.summary}
+
+*Note: Preliminary screening only. Not a medical diagnosis or prescription.*`;
+            document.getElementById("summaryModal").classList.add("open");
+        }
+
+        function closeModal() {
+            document.getElementById("summaryModal").classList.remove("open");
+        }
+
+        function copySummary() {
+            const text = document.getElementById("modalText").textContent;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text)
+                    .then(() => showToast("Summary copied to clipboard."))
+                    .catch(() => showToast("Select and copy the text manually."));
+            } else {
+                showToast("Select and copy the text manually.");
+            }
+        }
+
+        // Init
+        renderProfile();
+        resetChat();
+    </script>
+</body>
+
+</html>
