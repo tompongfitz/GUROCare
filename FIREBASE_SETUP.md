@@ -53,9 +53,20 @@ Follow these steps once to connect your own Firebase project:
 
 ## 5. Apply Security Rules (Important!)
 1. Inside **Firestore Database**, open the **Rules** tab.
-2. Copy the contents of [`firestore.rules`](./firestore.rules) into the editor and click **Publish**.
+2. If this is a **brand-new** Firebase project, copy the full contents of [`firestore.rules`](./firestore.rules) into the editor and click **Publish**.
+3. If you are **sharing an existing project (such as HalaLink)**, **do not replace** your existing rules — paste only this block inside your existing `match /databases/{database}/documents { ... }`:
+   ```
+   match /gurocare_users/{userId} {
+     allow read, write: if request.auth != null && request.auth.uid == userId;
 
-These rules ensure that each signed-in teacher can **only** read and write their own `users/{uid}` document and `users/{uid}/assessments/*` subcollection.
+     match /assessments/{assessmentId} {
+       allow read, write: if request.auth != null && request.auth.uid == userId;
+     }
+   }
+   ```
+   Then click **Publish**.
+
+These rules ensure that each signed-in teacher can **only** read and write their own `gurocare_users/{uid}` document and `gurocare_users/{uid}/assessments/*` subcollection.
 
 ---
 
@@ -77,10 +88,10 @@ Because Firebase Auth (especially Google Sign-In) requires `http://` or `https:/
 
 | Data | Location | Notes |
 | --- | --- | --- |
-| Health profile (name, school, diagnoses, meds, allergies, labs, family) | Firestore `users/{uid}` | Synced in real time across devices |
-| Language (`en` / `fil` / `ceb`) & selected Gemini model | Firestore `users/{uid}` | Synced in real time |
-| Active chat conversation & risk level | Firestore `users/{uid}` | Resumes when signing in on another device (latest 60 messages) |
-| Saved Assessment History | Firestore `users/{uid}/assessments/{id}` | One document per saved summary; supports individual delete & Clear All |
+| Health profile (name, school, diagnoses, meds, allergies, labs, family) | Firestore `gurocare_users/{uid}` | Synced in real time across devices |
+| Language (`en` / `fil` / `ceb`) & selected Gemini model | Firestore `gurocare_users/{uid}` | Synced in real time |
+| Active chat conversation & risk level | Firestore `gurocare_users/{uid}` | Resumes when signing in on another device (latest 60 messages) |
+| Saved Assessment History | Firestore `gurocare_users/{uid}/assessments/{id}` | One document per saved summary; supports individual delete & Clear All |
 | **Gemini API Key** | Browser `localStorage` only (`gurocare_ai_api_key`) | **Never uploaded to Firebase** for security |
 
 > If you previously saved a profile or assessment history locally on a device, GUROCare automatically detects it after you sign in and offers a one-tap **Import to Cloud** banner on the Home tab.

@@ -1299,13 +1299,18 @@
         // ============================================================
         const FIREBASE_SDK_VERSION = "13.5.1";
         const FIREBASE_CONFIG = {
-            apiKey: "YOUR_FIREBASE_API_KEY",
-            authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-            projectId: "YOUR_PROJECT_ID",
-            storageBucket: "YOUR_PROJECT_ID.firebasestorage.app",
-            messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
-            appId: "YOUR_APP_ID"
+            apiKey: "AIzaSyAc0E_aqp7vAu-RzNfDHMVnZ9J29f5qXzE",
+            authDomain: "halalink.firebaseapp.com",
+            databaseURL: "https://halalink-default-rtdb.asia-southeast1.firebasedatabase.app",
+            projectId: "halalink",
+            storageBucket: "halalink.firebasestorage.app",
+            messagingSenderId: "723397041730",
+            appId: "1:723397041730:web:0037879fb410042015d7db",
+            measurementId: "G-HX9NFJWGYG"
         };
+
+        // Namespaced collection so GUROCare can safely share a Firebase project (e.g., HalaLink)
+        const USERS_COLLECTION = "gurocare_users";
 
         const GEMINI_ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/interactions";
 
@@ -1704,8 +1709,8 @@
             detachUserListeners();
             setSyncStatus("syncing");
             const { db, fsMod } = fb;
-            const userRef = fsMod.doc(db, "users", user.uid);
-            const assessCol = fsMod.collection(db, "users", user.uid, "assessments");
+            const userRef = fsMod.doc(db, USERS_COLLECTION, user.uid);
+            const assessCol = fsMod.collection(db, USERS_COLLECTION, user.uid, "assessments");
             const assessQuery = fsMod.query(assessCol, fsMod.orderBy("createdAtMs", "desc"));
 
             currentProfile = buildDefaultProfileForUser(user);
@@ -1821,7 +1826,7 @@
             setSyncStatus("syncing");
             try {
                 const { db, fsMod } = fb;
-                const userRef = fsMod.doc(db, "users", currentUser.uid);
+                const userRef = fsMod.doc(db, USERS_COLLECTION, currentUser.uid);
                 await fsMod.setDoc(
                     userRef,
                     {
@@ -1898,7 +1903,7 @@
             try {
                 const { db, fsMod } = fb;
                 const batch = fsMod.writeBatch(db);
-                const userRef = fsMod.doc(db, "users", currentUser.uid);
+                const userRef = fsMod.doc(db, USERS_COLLECTION, currentUser.uid);
 
                 if (localProf && typeof localProf === "object") {
                     const mergedProfile = {
@@ -1917,7 +1922,7 @@
                 }
 
                 if (Array.isArray(localHist) && localHist.length > 0) {
-                    const assessCol = fsMod.collection(db, "users", currentUser.uid, "assessments");
+                    const assessCol = fsMod.collection(db, USERS_COLLECTION, currentUser.uid, "assessments");
                     const now = Date.now();
                     localHist.forEach((item, idx) => {
                         const ref = fsMod.doc(assessCol);
@@ -2500,7 +2505,7 @@
                 try {
                     const { db, fsMod } = fb;
                     const ref = await fsMod.addDoc(
-                        fsMod.collection(db, "users", currentUser.uid, "assessments"),
+                        fsMod.collection(db, USERS_COLLECTION, currentUser.uid, "assessments"),
                         { ...record, createdAt: fsMod.serverTimestamp() }
                     );
                     historyItems = [{ id: ref.id, ...record }, ...historyItems.filter(i => i.id !== ref.id)];
@@ -2574,7 +2579,7 @@
                 setSyncStatus("syncing");
                 try {
                     const { db, fsMod } = fb;
-                    await fsMod.deleteDoc(fsMod.doc(db, "users", currentUser.uid, "assessments", item.id));
+                    await fsMod.deleteDoc(fsMod.doc(db, USERS_COLLECTION, currentUser.uid, "assessments", item.id));
                     historyItems = historyItems.filter(h => h.id !== item.id);
                     renderHistory();
                     setSyncStatus("synced");
@@ -2609,7 +2614,7 @@
                 setSyncStatus("syncing");
                 try {
                     const { db, fsMod } = fb;
-                    const snap = await fsMod.getDocs(fsMod.collection(db, "users", currentUser.uid, "assessments"));
+                    const snap = await fsMod.getDocs(fsMod.collection(db, USERS_COLLECTION, currentUser.uid, "assessments"));
                     const docs = snap.docs;
                     for (let i = 0; i < docs.length; i += 400) {
                         const batch = fsMod.writeBatch(db);
