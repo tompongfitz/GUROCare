@@ -580,6 +580,405 @@
         .toast.show {
             opacity: 1;
         }
+
+        /* Sync Status Pill */
+        .sync-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .sync-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 10.5px;
+            font-weight: 700;
+            padding: 3px 9px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.16);
+            color: #f8fafc;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            flex-shrink: 0;
+        }
+
+        .sync-pill.synced {
+            background: rgba(13, 148, 136, 0.35);
+            border-color: rgba(94, 234, 212, 0.45);
+        }
+
+        .sync-pill.syncing {
+            background: rgba(217, 119, 6, 0.35);
+            border-color: rgba(253, 224, 71, 0.45);
+        }
+
+        .sync-pill.error {
+            background: rgba(220, 38, 38, 0.4);
+            border-color: rgba(252, 165, 165, 0.5);
+        }
+
+        .sync-pill.local {
+            background: rgba(148, 163, 184, 0.28);
+            border-color: rgba(226, 232, 240, 0.35);
+        }
+
+        .sync-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: currentColor;
+            display: inline-block;
+        }
+
+        /* Account Card */
+        .account-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .avatar {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--navy), var(--blue));
+            color: #fff;
+            font-weight: 800;
+            font-size: 17px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            overflow: hidden;
+            border: 2px solid var(--blue-light);
+        }
+
+        .avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .account-meta {
+            min-width: 0;
+            flex: 1;
+        }
+
+        .account-meta h3 {
+            font-size: 14.5px;
+            color: var(--text);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .account-meta p {
+            font-size: 12px;
+            color: var(--muted);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .provider-badge {
+            display: inline-block;
+            margin-top: 4px;
+            font-size: 10.5px;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 999px;
+            background: var(--blue-light);
+            color: var(--blue);
+        }
+
+        .btn-danger-outline {
+            background: #fff;
+            color: var(--red);
+            border: 1px solid #fecaca;
+            border-radius: 10px;
+            padding: 9px 12px;
+            font-size: 12.5px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .btn-danger-outline:hover {
+            background: var(--red-light);
+        }
+
+        .account-actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .account-actions .btn-secondary {
+            margin-top: 0;
+        }
+
+        /* Migration Banner */
+        .banner-card {
+            background: var(--gold-light);
+            border: 1px solid #fcd34d;
+            border-radius: var(--radius);
+            padding: 12px;
+            display: none;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .banner-card.show {
+            display: flex;
+        }
+
+        .banner-card h4 {
+            font-size: 13px;
+            color: #92400e;
+        }
+
+        .banner-card p {
+            font-size: 11.5px;
+            color: #78350f;
+            line-height: 1.4;
+        }
+
+        /* History actions */
+        .history-actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            align-items: center;
+            margin-top: 8px;
+        }
+
+        .history-actions .btn-secondary {
+            margin-top: 0;
+        }
+
+        .btn-link-danger {
+            background: none;
+            border: none;
+            color: var(--red);
+            font-size: 11.5px;
+            font-weight: 600;
+            cursor: pointer;
+            padding: 4px 6px;
+        }
+
+        /* Auth Overlay & Loading Splash */
+        .auth-overlay,
+        .loading-overlay {
+            position: absolute;
+            inset: 0;
+            z-index: 40;
+            display: none;
+            flex-direction: column;
+            background: var(--bg);
+            overflow-y: auto;
+        }
+
+        .auth-overlay.open,
+        .loading-overlay.open {
+            display: flex;
+        }
+
+        .loading-overlay {
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            background: linear-gradient(160deg, var(--navy), var(--blue));
+            color: #fff;
+            z-index: 50;
+        }
+
+        .spinner {
+            width: 30px;
+            height: 30px;
+            border: 3px solid rgba(255, 255, 255, 0.28);
+            border-top-color: #fff;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .auth-hero {
+            background: linear-gradient(135deg, var(--navy), var(--blue));
+            color: #fff;
+            padding: 28px 20px 26px;
+            text-align: center;
+            flex-shrink: 0;
+        }
+
+        .auth-hero .brand-logo {
+            width: 50px;
+            height: 50px;
+            font-size: 24px;
+            margin: 0 auto 10px;
+            border-radius: 14px;
+        }
+
+        .auth-hero h1 {
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: 0.3px;
+        }
+
+        .auth-hero p {
+            font-size: 12.5px;
+            opacity: 0.9;
+            margin-top: 4px;
+            line-height: 1.4;
+        }
+
+        .auth-body {
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            flex: 1;
+        }
+
+        .auth-tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: #e2e8f0;
+            border-radius: 10px;
+            padding: 3px;
+            margin-bottom: 12px;
+        }
+
+        .auth-tab {
+            background: none;
+            border: none;
+            padding: 8px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--muted);
+            cursor: pointer;
+        }
+
+        .auth-tab.active {
+            background: #fff;
+            color: var(--navy);
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12);
+        }
+
+        .auth-error {
+            display: none;
+            background: var(--red-light);
+            border: 1px solid #fecaca;
+            color: #991b1b;
+            border-radius: 10px;
+            padding: 9px 11px;
+            font-size: 12px;
+            line-height: 1.4;
+            margin-bottom: 10px;
+        }
+
+        .auth-error.show {
+            display: block;
+        }
+
+        .auth-notice {
+            display: none;
+            background: var(--gold-light);
+            border: 1px solid #fcd34d;
+            color: #92400e;
+            border-radius: 12px;
+            padding: 11px 12px;
+            font-size: 12px;
+            line-height: 1.45;
+        }
+
+        .auth-notice.show {
+            display: block;
+        }
+
+        .auth-divider {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 12px 0;
+            color: var(--muted);
+            font-size: 11.5px;
+            font-weight: 600;
+        }
+
+        .auth-divider::before,
+        .auth-divider::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: var(--border);
+        }
+
+        .btn-google {
+            width: 100%;
+            background: #fff;
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 10px 12px;
+            font-size: 13.5px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+        }
+
+        .btn-google:hover {
+            background: #f8fafc;
+            border-color: #cbd5e1;
+        }
+
+        .btn-google:disabled,
+        .btn-primary:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .btn-link {
+            background: none;
+            border: none;
+            color: var(--blue);
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            padding: 0;
+        }
+
+        .auth-footer-note {
+            font-size: 11px;
+            color: var(--muted);
+            text-align: center;
+            line-height: 1.45;
+            padding: 0 6px 12px;
+        }
+
+        .local-mode-btn {
+            width: 100%;
+            background: transparent;
+            border: 1px dashed #94a3b8;
+            color: var(--navy);
+            border-radius: 10px;
+            padding: 9px 12px;
+            font-size: 12.5px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 8px;
+        }
     </style>
 </head>
 
@@ -606,15 +1005,28 @@
                 GUROCare does not replace doctors, diagnose diseases, or prescribe medications. It helps teachers make
                 informed care decisions.
             </div>
+            <div class="sync-row">
+                <span id="headerAccountLabel" style="font-size:11px; opacity:0.9; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Not signed in</span>
+                <span class="sync-pill local" id="syncPill"><span class="sync-dot"></span><span id="syncText">Local</span></span>
+            </div>
         </header>
 
         <!-- Main Content -->
         <main class="content">
             <!-- HOME VIEW -->
             <section id="view-home" class="view active">
+                <div class="banner-card" id="migrationBanner">
+                    <h4>Import Local Data to Your Account</h4>
+                    <p id="migrationDesc">We found saved health profile or assessment history on this device.</p>
+                    <div style="display:flex; gap:8px;">
+                        <button class="btn-primary" style="padding:8px 10px; font-size:12px;" onclick="importLocalDataToCloud()">Import to Cloud</button>
+                        <button class="btn-secondary" style="margin:0; padding:8px 12px;" onclick="dismissMigrationBanner()">Dismiss</button>
+                    </div>
+                </div>
+
                 <div class="card teacher-card">
-                    <h2 id="greetingText">Good day, Ma'am Maria Santos</h2>
-                    <p id="schoolSubtitle">Maigo National High School • Lanao del Norte</p>
+                    <h2 id="greetingText">Good day, Teacher</h2>
+                    <p id="schoolSubtitle">Complete your profile to personalize triage</p>
                 </div>
 
                 <div class="section-title">Occupational Quick-Checks</div>
@@ -660,7 +1072,7 @@
                         Key</button>
                     <div class="toolbar-actions">
                         <button class="mini-btn" onclick="saveCurrentAssessment()">Save Summary</button>
-                        <button class="mini-btn" onclick="resetChat()">New Chat</button>
+                        <button class="mini-btn" onclick="resetChat(true)">New Chat</button>
                     </div>
                 </div>
 
@@ -679,22 +1091,43 @@
             <section id="view-history" class="view">
                 <div style="display:flex; justify-content:space-between; align-items:center;">
                     <div class="section-title">Assessment History</div>
-                    <button class="mini-btn" onclick="clearHistory()">Clear</button>
+                    <button class="mini-btn" onclick="promptClearHistory()">Clear All</button>
                 </div>
                 <div id="historyList" style="display:flex; flex-direction:column; gap:10px;"></div>
             </section>
 
             <!-- PROFILE & AI SETTINGS VIEW -->
             <section id="view-profile" class="view">
+                <div class="card" id="accountCard">
+                    <div class="section-title" style="margin-bottom:10px;">Account &amp; Cloud Sync</div>
+                    <div class="account-row">
+                        <div class="avatar" id="accountAvatar">G</div>
+                        <div class="account-meta">
+                            <h3 id="accountDisplayName">Local Mode</h3>
+                            <p id="accountEmail">Data stored on this device only</p>
+                            <span class="provider-badge" id="accountProviderBadge">Offline Demo</span>
+                        </div>
+                    </div>
+                    <div class="account-actions">
+                        <button class="btn-secondary" id="accountResetPwdBtn" style="display:none;" onclick="sendResetFromProfile()">Reset Password</button>
+                        <button class="btn-secondary" id="accountImportBtn" style="display:none;" onclick="importLocalDataToCloud()">Import Local Data</button>
+                        <button class="btn-secondary" id="accountSignInBtn" style="display:none;" onclick="openAuthFromLocal()">Sign In / Sync</button>
+                        <button class="btn-danger-outline" id="accountSignOutBtn" style="display:none;" onclick="handleSignOut()">Sign Out</button>
+                    </div>
+                    <p class="hint-text" id="accountSyncHint">
+                        Sign in to back up your health profile, language preference, chat, and assessment history to Firebase.
+                    </p>
+                </div>
+
                 <div class="card" id="aiSettingsCard">
                     <div class="section-title" style="margin-bottom:10px;">Gemini AI Settings</div>
                     <div class="field">
-                        <label>Gemini API Key (stored only on this device)</label>
+                        <label>Gemini API Key (device-only — never uploaded to Firebase)</label>
                         <input type="password" id="aiApiKey" placeholder="Paste key from Google AI Studio..."
                             autocomplete="off" />
                     </div>
                     <div class="field">
-                        <label>Model</label>
+                        <label>Model (synced to your account)</label>
                         <select id="aiModel">
                             <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (Fastest / Lowest Cost)</option>
                             <option value="gemini-3.8-flash">gemini-3.8-flash (Balanced)</option>
@@ -703,8 +1136,7 @@
                     </div>
                     <button class="btn-primary" onclick="saveAiConfig()">Save AI Settings</button>
                     <p class="hint-text">
-                        Get a key from Google AI Studio (aistudio.google.com). Never hardcode a production key inside a
-                        distributed APK—for public rollout, move this request to a backend server.
+                        Get a key from Google AI Studio (aistudio.google.com). For security, your API key stays only in this browser and is not stored in the cloud. For public rollout, move Gemini calls behind a backend server.
                     </p>
                 </div>
 
@@ -712,11 +1144,11 @@
                     <div class="section-title" style="margin-bottom:10px;">My Health Profile (Authorized)</div>
                     <div class="field">
                         <label>Full Name</label>
-                        <input type="text" id="profName" />
+                        <input type="text" id="profName" placeholder="e.g., Ma'am Maria Santos" />
                     </div>
                     <div class="field">
                         <label>School / Division</label>
-                        <input type="text" id="profSchool" />
+                        <input type="text" id="profSchool" placeholder="e.g., Maigo National High School, Lanao del Norte" />
                     </div>
                     <div class="field">
                         <label>Previous Diagnoses</label>
@@ -738,7 +1170,7 @@
                         <label>Family History</label>
                         <input type="text" id="profFamily" placeholder="e.g., Hypertension" />
                     </div>
-                    <button class="btn-primary" onclick="saveProfile()">Save Health Profile</button>
+                    <button class="btn-primary" id="saveProfileBtn" onclick="saveProfile()">Save Health Profile</button>
                 </div>
             </section>
         </main>
@@ -772,13 +1204,112 @@
             </div>
         </div>
 
+        <!-- Confirm Clear Modal -->
+        <div class="modal-bg" id="confirmModal">
+            <div class="modal">
+                <div class="section-title" id="confirmTitle">Confirm Action</div>
+                <p id="confirmMessage" style="font-size:13px; color:var(--muted); margin:10px 0 14px; line-height:1.45;"></p>
+                <div style="display:flex; gap:8px;">
+                    <button class="btn-primary" id="confirmYesBtn" style="background:var(--red);">Delete</button>
+                    <button class="btn-secondary" style="margin:0; padding:0 14px;" onclick="closeConfirmModal()">Cancel</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Auth Loading Overlay -->
+        <div class="loading-overlay open" id="loadingOverlay">
+            <div class="spinner"></div>
+            <div style="font-size:13px; font-weight:600; opacity:0.92;">Loading your GUROCare account...</div>
+        </div>
+
+        <!-- Auth Overlay -->
+        <div class="auth-overlay" id="authOverlay">
+            <div class="auth-hero">
+                <div class="brand-logo">G</div>
+                <h1>GUROCare</h1>
+                <p>AI Health Companion for DepEd Teachers.<br>Sign in to save your profile &amp; history across devices.</p>
+            </div>
+            <div class="auth-body">
+                <div class="auth-notice" id="firebaseSetupNotice">
+                    <strong>Firebase not configured yet.</strong><br>
+                    Paste your project values into <code>FIREBASE_CONFIG</code> inside <code>index.html</code> (step-by-step instructions in <code>FIREBASE_SETUP.md</code>) to enable cloud accounts.
+                    <button class="local-mode-btn" onclick="enterLocalDemoMode()">Continue in Local Demo Mode</button>
+                </div>
+
+                <div class="card">
+                    <div class="auth-tabs">
+                        <button class="auth-tab active" id="authTabSignIn" onclick="setAuthMode('signin')">Sign In</button>
+                        <button class="auth-tab" id="authTabSignUp" onclick="setAuthMode('signup')">Create Account</button>
+                    </div>
+
+                    <div class="auth-error" id="authError"></div>
+
+                    <form id="authForm" onsubmit="handleEmailAuth(event)">
+                        <div class="field" id="authNameField" style="display:none;">
+                            <label>Full Name</label>
+                            <input type="text" id="authName" placeholder="e.g., Ma'am Maria Santos" autocomplete="name" />
+                        </div>
+                        <div class="field">
+                            <label>Email Address</label>
+                            <input type="email" id="authEmail" placeholder="name@deped.gov.ph or gmail.com" required autocomplete="email" />
+                        </div>
+                        <div class="field">
+                            <label>Password</label>
+                            <input type="password" id="authPassword" placeholder="Minimum 6 characters" required autocomplete="current-password" />
+                        </div>
+                        <div class="field" id="authConfirmField" style="display:none;">
+                            <label>Confirm Password</label>
+                            <input type="password" id="authConfirm" placeholder="Re-enter password" autocomplete="new-password" />
+                        </div>
+                        <div id="forgotRow" style="display:flex; justify-content:flex-end; margin-bottom:10px;">
+                            <button type="button" class="btn-link" onclick="handleForgotPassword()">Forgot password?</button>
+                        </div>
+                        <button type="submit" class="btn-primary" id="authSubmitBtn">Sign In</button>
+                    </form>
+
+                    <div class="auth-divider">or</div>
+
+                    <button type="button" class="btn-google" id="googleSignInBtn" onclick="handleGoogleSignIn()">
+                        <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true">
+                            <path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.7-.4-3.9z"/>
+                            <path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/>
+                            <path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.3 0-9.7-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/>
+                            <path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.7-.4-3.9z"/>
+                        </svg>
+                        <span>Continue with Google</span>
+                    </button>
+                </div>
+
+                <p class="auth-footer-note">
+                    Your health profile, language preference, chat, and history are stored privately under your Firebase account.
+                    Your Gemini API key stays strictly on this device and is never uploaded.
+                </p>
+            </div>
+        </div>
+
         <div class="toast" id="toast"></div>
     </div>
 
     <script>
+        // ============================================================
+        // FIREBASE CONFIGURATION
+        // Replace the placeholder values below with your web app config
+        // from Firebase Console -> Project Settings -> Your apps.
+        // Step-by-step instructions: see FIREBASE_SETUP.md
+        // ============================================================
+        const FIREBASE_SDK_VERSION = "13.5.1";
+        const FIREBASE_CONFIG = {
+            apiKey: "YOUR_FIREBASE_API_KEY",
+            authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+            projectId: "YOUR_PROJECT_ID",
+            storageBucket: "YOUR_PROJECT_ID.firebasestorage.app",
+            messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
+            appId: "YOUR_APP_ID"
+        };
+
         const GEMINI_ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/interactions";
 
-        const defaultProfile = {
+        const demoProfile = {
             name: "Ma'am Maria Santos",
             school: "Maigo National High School, Lanao del Norte",
             diagnoses: "Hypertension",
@@ -788,41 +1319,62 @@
             family: "Hypertension"
         };
 
-        const defaultAiConfig = {
-            apiKey: "",
-            model: "gemini-3.5-flash-lite"
+        const emptyProfile = {
+            name: "",
+            school: "",
+            diagnoses: "None",
+            meds: "None",
+            allergies: "None",
+            labs: "None",
+            family: "None"
         };
+
+        const defaultAiModel = "gemini-3.5-flash-lite";
 
         const i18n = {
             en: {
                 name: "English",
-                greeting: (n) => `Good day, ${n}`,
+                greeting: (n) => `Good day, ${n || "Teacher"}`,
                 welcome: "Hello! I'm GUROCare, powered by Gemini AI. How are you feeling today? Describe your symptoms or tap an option below.",
                 placeholder: "Describe your symptoms...",
                 chips: ["Headache & dizziness", "Voice fatigue", "Back pain from standing", "Work-related stress"]
             },
             fil: {
                 name: "Filipino (Tagalog)",
-                greeting: (n) => `Magandang araw, ${n}`,
+                greeting: (n) => `Magandang araw, ${n || "Teacher"}`,
                 welcome: "Kumusta! Ako si GUROCare (Gemini AI). Ano ang nararamdaman mo ngayon? Ilarawan ang iyong sintomas o pumili sa ibaba.",
                 placeholder: "Ilarawan ang iyong sintomas...",
                 chips: ["Sakit ng ulo at pagkahilo", "Paos / pagod ang boses", "Sakit ng likod", "Stress sa trabaho"]
             },
             ceb: {
                 name: "Cebuano (Bisaya)",
-                greeting: (n) => `Maayong adlaw, ${n}`,
+                greeting: (n) => `Maayong adlaw, ${n || "Teacher"}`,
                 welcome: "Kumusta! Ako si GUROCare (Gemini AI). Unsa imong gibati karon? Isulti imong sintomas o mopili sa ubos.",
                 placeholder: "Isulti imong sintomas...",
                 chips: ["Labad sa ulo ug pagkalipong", "Kapoy ang tingog / pagaw", "Sakit sa likod", "Stress sa trabaho"]
             }
         };
 
+        // ---------- App State ----------
+        let fb = null; // Loaded Firebase modules + instances
+        let currentUser = null;
+        let isLocalMode = false;
+        let authMode = "signin";
+        let unsubUserDoc = null;
+        let unsubAssessments = null;
+        let initialUserSnapshotLoaded = false;
+
         let lang = "en";
+        let aiModel = defaultAiModel;
+        let currentProfile = { ...emptyProfile };
+        let historyItems = [];
         let previousInteractionId = null;
         let sessionTranscript = [];
         let lastRiskLevel = "mod";
         let lastRiskLabel = "Pending Assessment";
+        let lastChatSignature = "";
         let isSending = false;
+        let pendingConfirmAction = null;
 
         // ---------- Storage Helpers ----------
         function safeGet(key, fallback) {
@@ -838,15 +1390,58 @@
             try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) { }
         }
 
-        function getProfile() { return safeGet("gurocare_profile", defaultProfile); }
-        function getAiConfig() { return safeGet("gurocare_ai_config", defaultAiConfig); }
-        function getHistory() { return safeGet("gurocare_history", []); }
+        function safeGetString(key, fallback = "") {
+            try {
+                const raw = localStorage.getItem(key);
+                return raw !== null ? raw : fallback;
+            } catch (e) {
+                return fallback;
+            }
+        }
+
+        function safeSetString(key, val) {
+            try { localStorage.setItem(key, val); } catch (e) { }
+        }
+
+        function isFirebaseConfigured() {
+            const values = [FIREBASE_CONFIG.apiKey, FIREBASE_CONFIG.authDomain, FIREBASE_CONFIG.projectId];
+            return values.every(v => typeof v === "string" && v.trim() !== "" && !v.includes("YOUR_"));
+        }
+
+        // Device-only Gemini API key (never uploaded to Firebase)
+        function getDeviceApiKey() {
+            const dedicated = safeGetString("gurocare_ai_api_key", "");
+            if (dedicated) return dedicated;
+            // Fallback migration from legacy localStorage format
+            const legacyCfg = safeGet("gurocare_ai_config", null);
+            return legacyCfg && typeof legacyCfg.apiKey === "string" ? legacyCfg.apiKey : "";
+        }
+
+        function setDeviceApiKey(key) {
+            safeSetString("gurocare_ai_api_key", key);
+        }
+
+        function getProfile() {
+            return currentProfile;
+        }
+
+        function getAiConfig() {
+            return {
+                apiKey: getDeviceApiKey(),
+                model: aiModel || defaultAiModel
+            };
+        }
+
+        function getHistory() {
+            return historyItems;
+        }
 
         function showToast(msg) {
             const t = document.getElementById("toast");
             t.textContent = msg;
             t.classList.add("show");
-            setTimeout(() => t.classList.remove("show"), 2200);
+            clearTimeout(window.__toastTimer);
+            window.__toastTimer = setTimeout(() => t.classList.remove("show"), 2500);
         }
 
         // ---------- UI Formatting & Escaping ----------
@@ -867,15 +1462,647 @@
             return safe.replace(/\n/g, "<br>");
         }
 
-        // ---------- Profile & AI Config ----------
-        function saveAiConfig() {
-            const cfg = {
-                apiKey: document.getElementById("aiApiKey").value.trim(),
-                model: document.getElementById("aiModel").value
+        function getInitials(name, email) {
+            const src = (name || email || "G").trim();
+            const parts = src.split(/\s+/).filter(Boolean);
+            if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
+            return src.slice(0, 2).toUpperCase();
+        }
+
+        // ---------- Sync & Auth UI Helpers ----------
+        function setSyncStatus(state, label) {
+            const pill = document.getElementById("syncPill");
+            const text = document.getElementById("syncText");
+            pill.className = `sync-pill ${state}`;
+            const defaultLabels = {
+                synced: "Synced",
+                syncing: "Syncing...",
+                error: "Sync Error",
+                local: "Local"
             };
-            safeSet("gurocare_ai_config", cfg);
+            text.textContent = label || defaultLabels[state] || "Local";
+        }
+
+        function showLoading(show) {
+            document.getElementById("loadingOverlay").classList.toggle("open", show);
+        }
+
+        function showAuthOverlay(show) {
+            document.getElementById("authOverlay").classList.toggle("open", show);
+        }
+
+        function showAuthError(msg) {
+            const el = document.getElementById("authError");
+            if (!msg) {
+                el.textContent = "";
+                el.classList.remove("show");
+                return;
+            }
+            el.textContent = msg;
+            el.classList.add("show");
+        }
+
+        function setAuthBusy(busy) {
+            document.getElementById("authSubmitBtn").disabled = busy;
+            document.getElementById("googleSignInBtn").disabled = busy;
+        }
+
+        function setAuthMode(mode) {
+            authMode = mode;
+            const isSignUp = mode === "signup";
+            document.getElementById("authTabSignIn").classList.toggle("active", !isSignUp);
+            document.getElementById("authTabSignUp").classList.toggle("active", isSignUp);
+            document.getElementById("authNameField").style.display = isSignUp ? "block" : "none";
+            document.getElementById("authConfirmField").style.display = isSignUp ? "block" : "none";
+            document.getElementById("forgotRow").style.display = isSignUp ? "none" : "flex";
+            document.getElementById("authSubmitBtn").textContent = isSignUp ? "Create Account" : "Sign In";
+            document.getElementById("authPassword").autocomplete = isSignUp ? "new-password" : "current-password";
+            showAuthError("");
+        }
+
+        function mapAuthError(err) {
+            const code = (err && err.code) || "";
+            const map = {
+                "auth/invalid-email": "Please enter a valid email address.",
+                "auth/missing-password": "Please enter your password.",
+                "auth/invalid-credential": "Incorrect email or password. Please try again.",
+                "auth/user-not-found": "No account found with this email address.",
+                "auth/wrong-password": "Incorrect password. Please try again.",
+                "auth/email-already-in-use": "An account with this email already exists. Try signing in instead.",
+                "auth/weak-password": "Password must be at least 6 characters long.",
+                "auth/popup-closed-by-user": "Google sign-in popup was closed before finishing.",
+                "auth/popup-blocked": "Popup was blocked by your browser. Please allow popups for this site and try again.",
+                "auth/cancelled-popup-request": "Sign-in request was cancelled. Please try again.",
+                "auth/too-many-requests": "Too many attempts. Please wait a moment and try again.",
+                "auth/network-request-failed": "Network error. Check your internet connection.",
+                "auth/unauthorized-domain": "This domain is not authorized in Firebase Console → Authentication → Settings → Authorized domains.",
+                "auth/operation-not-allowed": "This sign-in method isn't enabled yet in Firebase Console → Authentication → Sign-in method.",
+                "auth/operation-not-supported-in-this-environment": "Sign-in requires running the app over http:// or https:// (such as Firebase Hosting, GitHub Pages, or a local server)."
+            };
+            return map[code] || (err && err.message) || "Authentication failed. Please try again.";
+        }
+
+        function renderAccountUI() {
+            const headerLabel = document.getElementById("headerAccountLabel");
+            const avatar = document.getElementById("accountAvatar");
+            const nameEl = document.getElementById("accountDisplayName");
+            const emailEl = document.getElementById("accountEmail");
+            const badgeEl = document.getElementById("accountProviderBadge");
+            const resetBtn = document.getElementById("accountResetPwdBtn");
+            const importBtn = document.getElementById("accountImportBtn");
+            const signInBtn = document.getElementById("accountSignInBtn");
+            const signOutBtn = document.getElementById("accountSignOutBtn");
+            const hintEl = document.getElementById("accountSyncHint");
+
+            if (currentUser) {
+                const display = currentProfile.name || currentUser.displayName || currentUser.email || "Teacher";
+                const providers = (currentUser.providerData || []).map(p => p.providerId);
+                const isGoogle = providers.includes("google.com");
+                const isEmail = providers.includes("password");
+
+                headerLabel.textContent = currentUser.email || display;
+                nameEl.textContent = display;
+                emailEl.textContent = currentUser.email || "";
+                badgeEl.textContent = isGoogle && isEmail ? "Google & Email" : isGoogle ? "Google Account" : "Email Account";
+
+                if (currentUser.photoURL) {
+                    avatar.innerHTML = `<img src="${escapeHtml(currentUser.photoURL)}" alt="Account avatar" referrerpolicy="no-referrer" />`;
+                } else {
+                    avatar.textContent = getInitials(display, currentUser.email);
+                }
+
+                resetBtn.style.display = isEmail ? "inline-block" : "none";
+                importBtn.style.display = hasUnmigratedLocalData(currentUser.uid) ? "inline-block" : "none";
+                signInBtn.style.display = "none";
+                signOutBtn.style.display = "inline-block";
+                hintEl.textContent = "Your health profile, language, model preference, active chat, and assessment history sync automatically to Firebase.";
+            } else {
+                headerLabel.textContent = "Local Demo Mode";
+                avatar.textContent = "G";
+                nameEl.textContent = "Local Demo Mode";
+                emailEl.textContent = "Data stored on this device only";
+                badgeEl.textContent = "Offline / Not Signed In";
+                resetBtn.style.display = "none";
+                importBtn.style.display = "none";
+                signInBtn.style.display = "inline-block";
+                signOutBtn.style.display = "none";
+                hintEl.textContent = isFirebaseConfigured()
+                    ? "Sign in with Email or Google to back up your data to Firebase."
+                    : "Configure FIREBASE_CONFIG inside index.html (see FIREBASE_SETUP.md) to enable cloud accounts.";
+            }
+        }
+
+        // ---------- Firebase Initialization ----------
+        async function loadFirebaseModules() {
+            if (fb) return fb;
+            const base = `https://www.gstatic.com/firebasejs/${FIREBASE_SDK_VERSION}`;
+            const [appMod, authMod, fsMod] = await Promise.all([
+                import(`${base}/firebase-app.js`),
+                import(`${base}/firebase-auth.js`),
+                import(`${base}/firebase-firestore.js`)
+            ]);
+            const app = appMod.initializeApp(FIREBASE_CONFIG);
+            const auth = authMod.getAuth(app);
+            let db;
+            try {
+                db = fsMod.initializeFirestore(app, {
+                    localCache: fsMod.persistentLocalCache({
+                        tabManager: fsMod.persistentMultipleTabManager()
+                    })
+                });
+            } catch (err) {
+                db = fsMod.getFirestore(app);
+            }
+            fb = { app, auth, db, authMod, fsMod };
+            return fb;
+        }
+
+        async function initApp() {
+            if (!isFirebaseConfigured()) {
+                showLoading(false);
+                document.getElementById("firebaseSetupNotice").classList.add("show");
+                document.getElementById("authSubmitBtn").disabled = true;
+                document.getElementById("googleSignInBtn").disabled = true;
+                showAuthOverlay(true);
+                setSyncStatus("local", "Setup Needed");
+                return;
+            }
+
+            try {
+                const { auth, authMod } = await loadFirebaseModules();
+                // Handle redirect fallback if used on strict mobile browsers
+                authMod.getRedirectResult(auth).catch(() => { });
+
+                authMod.onAuthStateChanged(auth, async (user) => {
+                    if (user) {
+                        isLocalMode = false;
+                        currentUser = user;
+                        showAuthOverlay(false);
+                        showAuthError("");
+                        await attachUserListeners(user);
+                        showLoading(false);
+                    } else {
+                        detachUserListeners();
+                        currentUser = null;
+                        if (!isLocalMode) {
+                            resetInMemoryState(false);
+                            renderAccountUI();
+                            setSyncStatus("local", "Signed Out");
+                            showAuthOverlay(true);
+                        }
+                        showLoading(false);
+                    }
+                });
+            } catch (err) {
+                console.error("Firebase init failed:", err);
+                showLoading(false);
+                const notice = document.getElementById("firebaseSetupNotice");
+                notice.classList.add("show");
+                notice.innerHTML =
+                    `<strong>Unable to connect to Firebase.</strong><br>${escapeHtml(err.message || "Check your internet connection and FIREBASE_CONFIG.")}` +
+                    `<button class="local-mode-btn" onclick="enterLocalDemoMode()">Continue in Local Demo Mode</button>`;
+                showAuthOverlay(true);
+                setSyncStatus("error", "Offline");
+            }
+        }
+
+        // ---------- Firestore Real-time Sync ----------
+        function detachUserListeners() {
+            if (unsubUserDoc) { unsubUserDoc(); unsubUserDoc = null; }
+            if (unsubAssessments) { unsubAssessments(); unsubAssessments = null; }
+            initialUserSnapshotLoaded = false;
+        }
+
+        function resetInMemoryState(useDemo) {
+            currentProfile = useDemo ? { ...safeGet("gurocare_profile", demoProfile) } : { ...emptyProfile };
+            const legacyCfg = safeGet("gurocare_ai_config", null);
+            aiModel = (useDemo && legacyCfg && legacyCfg.model) ? legacyCfg.model : defaultAiModel;
+            lang = useDemo ? (safeGetString("gurocare_lang", "en") || "en") : "en";
+            if (!i18n[lang]) lang = "en";
+            historyItems = useDemo ? safeGet("gurocare_history", []) : [];
+            previousInteractionId = null;
+            sessionTranscript = [];
+            lastRiskLevel = "mod";
+            lastRiskLabel = "Pending Assessment";
+            lastChatSignature = "";
+        }
+
+        function buildDefaultProfileForUser(user) {
+            return {
+                ...emptyProfile,
+                name: user.displayName || (user.email ? user.email.split("@")[0] : "Teacher")
+            };
+        }
+
+        function getChatSignature(chatObj) {
+            const list = Array.isArray(chatObj && chatObj.transcript) ? chatObj.transcript : [];
+            const last = list.length ? list[list.length - 1].text : "";
+            return `${list.length}:${chatObj && chatObj.lastRiskLabel ? chatObj.lastRiskLabel : ""}:${last.slice(-24)}`;
+        }
+
+        async function attachUserListeners(user) {
+            detachUserListeners();
+            setSyncStatus("syncing");
+            const { db, fsMod } = fb;
+            const userRef = fsMod.doc(db, "users", user.uid);
+            const assessCol = fsMod.collection(db, "users", user.uid, "assessments");
+            const assessQuery = fsMod.query(assessCol, fsMod.orderBy("createdAtMs", "desc"));
+
+            currentProfile = buildDefaultProfileForUser(user);
+            historyItems = [];
+            renderAccountUI();
+            renderProfile();
+            renderChatFromState();
+            updateMigrationBanner();
+
+            // Subscribe to user profile, preferences, and active chat
+            unsubUserDoc = fsMod.onSnapshot(
+                userRef,
+                async (snap) => {
+                    if (!snap.exists()) {
+                        const initialProfile = buildDefaultProfileForUser(user);
+                        const initialPayload = {
+                            email: user.email || "",
+                            displayName: user.displayName || initialProfile.name,
+                            photoURL: user.photoURL || null,
+                            authProvider: (user.providerData && user.providerData[0] && user.providerData[0].providerId) || "password",
+                            profile: initialProfile,
+                            preferences: {
+                                lang: lang,
+                                aiModel: defaultAiModel
+                            },
+                            activeChat: {
+                                previousInteractionId: null,
+                                transcript: [],
+                                lastRiskLevel: "mod",
+                                lastRiskLabel: "Pending Assessment"
+                            },
+                            createdAt: fsMod.serverTimestamp(),
+                            updatedAt: fsMod.serverTimestamp()
+                        };
+                        try {
+                            await fsMod.setDoc(userRef, initialPayload, { merge: true });
+                            currentProfile = initialProfile;
+                            setSyncStatus("synced");
+                        } catch (err) {
+                            console.error("Failed to create user doc:", err);
+                            setSyncStatus("error");
+                        }
+                        initialUserSnapshotLoaded = true;
+                        renderProfile();
+                        renderAccountUI();
+                        renderChatFromState();
+                        return;
+                    }
+
+                    const data = snap.data() || {};
+                    if (data.profile && typeof data.profile === "object") {
+                        currentProfile = {
+                            ...buildDefaultProfileForUser(user),
+                            ...data.profile
+                        };
+                    }
+                    if (data.preferences && typeof data.preferences === "object") {
+                        if (data.preferences.lang && i18n[data.preferences.lang]) {
+                            lang = data.preferences.lang;
+                        }
+                        if (data.preferences.aiModel) {
+                            aiModel = data.preferences.aiModel;
+                        }
+                    }
+
+                    applyLangUI();
+                    renderProfile();
+                    renderAccountUI();
+
+                    if (data.activeChat && !isSending) {
+                        const sig = getChatSignature(data.activeChat);
+                        if (!initialUserSnapshotLoaded || sig !== lastChatSignature) {
+                            previousInteractionId = data.activeChat.previousInteractionId || null;
+                            sessionTranscript = Array.isArray(data.activeChat.transcript) ? data.activeChat.transcript : [];
+                            lastRiskLevel = data.activeChat.lastRiskLevel || "mod";
+                            lastRiskLabel = data.activeChat.lastRiskLabel || "Pending Assessment";
+                            lastChatSignature = sig;
+                            renderChatFromState();
+                        }
+                    } else if (!initialUserSnapshotLoaded) {
+                        renderChatFromState();
+                    }
+
+                    initialUserSnapshotLoaded = true;
+                    setSyncStatus(snap.metadata.fromCache ? "local" : "synced", snap.metadata.fromCache ? "Cached" : "Synced");
+                    updateMigrationBanner();
+                },
+                (err) => {
+                    console.error("User doc snapshot error:", err);
+                    setSyncStatus("error");
+                    showToast("Cloud sync error. Check Firestore rules.");
+                }
+            );
+
+            // Subscribe to assessments subcollection
+            unsubAssessments = fsMod.onSnapshot(
+                assessQuery,
+                (snap) => {
+                    historyItems = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+                    if (document.getElementById("view-history").classList.contains("active")) {
+                        renderHistory();
+                    }
+                },
+                (err) => {
+                    console.error("Assessments snapshot error:", err);
+                    setSyncStatus("error");
+                }
+            );
+        }
+
+        async function saveUserFields(fields) {
+            if (!currentUser || !fb) return false;
+            setSyncStatus("syncing");
+            try {
+                const { db, fsMod } = fb;
+                const userRef = fsMod.doc(db, "users", currentUser.uid);
+                await fsMod.setDoc(
+                    userRef,
+                    {
+                        ...fields,
+                        updatedAt: fsMod.serverTimestamp()
+                    },
+                    { merge: true }
+                );
+                setSyncStatus("synced");
+                return true;
+            } catch (err) {
+                console.error("Cloud save failed:", err);
+                setSyncStatus("error");
+                showToast("Could not save to cloud. Check your connection.");
+                return false;
+            }
+        }
+
+        async function persistActiveChat() {
+            if (!currentUser || !fb) return;
+            const trimmedTranscript = sessionTranscript.slice(-60);
+            const activeChat = {
+                previousInteractionId: previousInteractionId || null,
+                transcript: trimmedTranscript,
+                lastRiskLevel,
+                lastRiskLabel
+            };
+            lastChatSignature = getChatSignature(activeChat);
+            await saveUserFields({ activeChat });
+        }
+
+        // ---------- Legacy Local Data Migration ----------
+        function hasUnmigratedLocalData(uid) {
+            if (!uid) return false;
+            if (safeGetString(`gurocare_migrated_${uid}`, "") === "1") return false;
+            const localProf = safeGet("gurocare_profile", null);
+            const localHist = safeGet("gurocare_history", []);
+            return Boolean(localProf) || (Array.isArray(localHist) && localHist.length > 0);
+        }
+
+        function updateMigrationBanner() {
+            const banner = document.getElementById("migrationBanner");
+            const importBtn = document.getElementById("accountImportBtn");
+            if (!currentUser || !hasUnmigratedLocalData(currentUser.uid)) {
+                banner.classList.remove("show");
+                importBtn.style.display = "none";
+                return;
+            }
+            const localProf = safeGet("gurocare_profile", null);
+            const localHist = safeGet("gurocare_history", []);
+            const parts = [];
+            if (localProf) parts.push("saved health profile");
+            if (Array.isArray(localHist) && localHist.length > 0) {
+                parts.push(`${localHist.length} assessment${localHist.length === 1 ? "" : "s"}`);
+            }
+            document.getElementById("migrationDesc").textContent =
+                `We found a ${parts.join(" and ")} stored on this device. Would you like to copy it to your Firebase account?`;
+            banner.classList.add("show");
+            importBtn.style.display = "inline-block";
+        }
+
+        function dismissMigrationBanner() {
+            if (!currentUser) return;
+            safeSetString(`gurocare_migrated_${currentUser.uid}`, "1");
+            updateMigrationBanner();
+            showToast("Local import dismissed.");
+        }
+
+        async function importLocalDataToCloud() {
+            if (!currentUser || !fb) return;
+            const localProf = safeGet("gurocare_profile", null);
+            const localHist = safeGet("gurocare_history", []);
+            setSyncStatus("syncing");
+            try {
+                const { db, fsMod } = fb;
+                const batch = fsMod.writeBatch(db);
+                const userRef = fsMod.doc(db, "users", currentUser.uid);
+
+                if (localProf && typeof localProf === "object") {
+                    const mergedProfile = {
+                        ...currentProfile,
+                        ...localProf
+                    };
+                    batch.set(
+                        userRef,
+                        {
+                            profile: mergedProfile,
+                            updatedAt: fsMod.serverTimestamp()
+                        },
+                        { merge: true }
+                    );
+                    currentProfile = mergedProfile;
+                }
+
+                if (Array.isArray(localHist) && localHist.length > 0) {
+                    const assessCol = fsMod.collection(db, "users", currentUser.uid, "assessments");
+                    const now = Date.now();
+                    localHist.forEach((item, idx) => {
+                        const ref = fsMod.doc(assessCol);
+                        batch.set(ref, {
+                            date: item.date || new Date(now - idx * 1000).toLocaleString(),
+                            createdAtMs: now - idx * 1000,
+                            symptom: item.symptom || "Symptom check",
+                            level: item.level || "mod",
+                            label: item.label || "Assessment",
+                            summary: item.summary || "",
+                            transcript: item.transcript || "",
+                            createdAt: fsMod.serverTimestamp()
+                        });
+                    });
+                }
+
+                await batch.commit();
+                safeSetString(`gurocare_migrated_${currentUser.uid}`, "1");
+                updateMigrationBanner();
+                renderProfile();
+                renderHistory();
+                setSyncStatus("synced");
+                showToast("Local data imported to your cloud account!");
+            } catch (err) {
+                console.error("Import error:", err);
+                setSyncStatus("error");
+                showToast("Failed to import local data.");
+            }
+        }
+
+        // ---------- Auth Actions ----------
+        async function handleEmailAuth(e) {
+            e.preventDefault();
+            if (!fb) {
+                showAuthError("Firebase is not configured yet. See FIREBASE_SETUP.md.");
+                return;
+            }
+            const name = document.getElementById("authName").value.trim();
+            const email = document.getElementById("authEmail").value.trim();
+            const password = document.getElementById("authPassword").value;
+            const confirmPwd = document.getElementById("authConfirm").value;
+
+            showAuthError("");
+
+            if (authMode === "signup") {
+                if (password.length < 6) {
+                    showAuthError("Password must be at least 6 characters.");
+                    return;
+                }
+                if (password !== confirmPwd) {
+                    showAuthError("Passwords do not match.");
+                    return;
+                }
+            }
+
+            setAuthBusy(true);
+            try {
+                const { auth, authMod } = fb;
+                if (authMode === "signup") {
+                    const cred = await authMod.createUserWithEmailAndPassword(auth, email, password);
+                    if (name) {
+                        await authMod.updateProfile(cred.user, { displayName: name });
+                        currentProfile.name = name;
+                    }
+                    showToast("Account created! Welcome to GUROCare.");
+                } else {
+                    await authMod.signInWithEmailAndPassword(auth, email, password);
+                    showToast("Signed in to GUROCare.");
+                }
+                document.getElementById("authForm").reset();
+            } catch (err) {
+                showAuthError(mapAuthError(err));
+            } finally {
+                setAuthBusy(false);
+            }
+        }
+
+        async function handleGoogleSignIn() {
+            if (!fb) {
+                showAuthError("Firebase is not configured yet. See FIREBASE_SETUP.md.");
+                return;
+            }
+            showAuthError("");
+            setAuthBusy(true);
+            try {
+                const { auth, authMod } = fb;
+                const provider = new authMod.GoogleAuthProvider();
+                provider.setCustomParameters({ prompt: "select_account" });
+                await authMod.signInWithPopup(auth, provider);
+                showToast("Signed in with Google.");
+            } catch (err) {
+                if (err && err.code === "auth/popup-blocked") {
+                    showAuthError("Popup was blocked. Allow popups for this site and tap Continue with Google again.");
+                } else {
+                    showAuthError(mapAuthError(err));
+                }
+            } finally {
+                setAuthBusy(false);
+            }
+        }
+
+        async function handleForgotPassword() {
+            if (!fb) {
+                showAuthError("Firebase is not configured yet.");
+                return;
+            }
+            const email = document.getElementById("authEmail").value.trim();
+            if (!email) {
+                showAuthError("Enter your email address above first, then click Forgot password?.");
+                return;
+            }
+            showAuthError("");
+            try {
+                await fb.authMod.sendPasswordResetEmail(fb.auth, email);
+                showToast("Password reset email sent. Check your inbox.");
+            } catch (err) {
+                showAuthError(mapAuthError(err));
+            }
+        }
+
+        async function sendResetFromProfile() {
+            if (!fb || !currentUser || !currentUser.email) return;
+            try {
+                await fb.authMod.sendPasswordResetEmail(fb.auth, currentUser.email);
+                showToast(`Reset link sent to ${currentUser.email}.`);
+            } catch (err) {
+                showToast(mapAuthError(err));
+            }
+        }
+
+        async function handleSignOut() {
+            if (!fb) return;
+            try {
+                detachUserListeners();
+                await fb.authMod.signOut(fb.auth);
+                isLocalMode = false;
+                switchTab("home");
+                showToast("Signed out.");
+            } catch (err) {
+                showToast("Could not sign out. Try again.");
+            }
+        }
+
+        function enterLocalDemoMode() {
+            isLocalMode = true;
+            currentUser = null;
+            resetInMemoryState(true);
+            applyLangUI();
+            renderAccountUI();
+            renderProfile();
+            renderChatFromState();
+            updateMigrationBanner();
+            setSyncStatus("local", "Local Demo");
+            showAuthOverlay(false);
+            showToast("Running in Local Demo Mode.");
+        }
+
+        function openAuthFromLocal() {
+            isLocalMode = false;
+            showAuthOverlay(true);
+        }
+
+        // ---------- Profile & AI Config ----------
+        async function saveAiConfig() {
+            const apiKey = document.getElementById("aiApiKey").value.trim();
+            const model = document.getElementById("aiModel").value || defaultAiModel;
+
+            // API key stays device-only for security
+            setDeviceApiKey(apiKey);
+            aiModel = model;
             updateAiStatusUI();
-            showToast(cfg.apiKey ? "Gemini AI settings saved." : "API key cleared.");
+
+            if (currentUser) {
+                const ok = await saveUserFields({
+                    preferences: { lang, aiModel }
+                });
+                if (ok) {
+                    showToast(apiKey
+                        ? "API key saved on this device; model synced to cloud."
+                        : "API key cleared; model synced to cloud.");
+                }
+            } else {
+                safeSet("gurocare_ai_config", { apiKey, model });
+                showToast(apiKey ? "Gemini AI settings saved locally." : "API key cleared.");
+            }
         }
 
         function updateAiStatusUI() {
@@ -893,41 +2120,57 @@
             }
         }
 
-        function saveProfile() {
+        async function saveProfile() {
+            const fallbackName = currentUser
+                ? (currentUser.displayName || currentUser.email || "Teacher")
+                : demoProfile.name;
+
             const p = {
-                name: document.getElementById("profName").value.trim() || defaultProfile.name,
-                school: document.getElementById("profSchool").value.trim() || defaultProfile.school,
+                name: document.getElementById("profName").value.trim() || fallbackName,
+                school: document.getElementById("profSchool").value.trim() || (isLocalMode ? demoProfile.school : ""),
                 diagnoses: document.getElementById("profDiag").value.trim() || "None",
                 meds: document.getElementById("profMeds").value.trim() || "None",
                 allergies: document.getElementById("profAllergies").value.trim() || "None",
                 labs: document.getElementById("profLabs").value.trim() || "None",
                 family: document.getElementById("profFamily").value.trim() || "None"
             };
-            safeSet("gurocare_profile", p);
+            currentProfile = p;
             renderProfile();
-            showToast("Health profile saved locally.");
+            renderAccountUI();
+
+            if (currentUser) {
+                const btn = document.getElementById("saveProfileBtn");
+                btn.disabled = true;
+                const ok = await saveUserFields({ profile: p });
+                btn.disabled = false;
+                if (ok) showToast("Health profile saved to cloud.");
+            } else {
+                safeSet("gurocare_profile", p);
+                showToast("Health profile saved locally.");
+            }
         }
 
         function renderProfile() {
             const p = getProfile();
             const cfg = getAiConfig();
             document.getElementById("greetingText").textContent = i18n[lang].greeting(p.name);
-            document.getElementById("schoolSubtitle").textContent = p.school;
+            document.getElementById("schoolSubtitle").textContent =
+                p.school || "Add your school in Profile to personalize guidance";
             document.getElementById("homeProfileSummary").innerHTML =
-                `<strong>Diagnoses:</strong> ${escapeHtml(p.diagnoses)}<br>` +
-                `<strong>Medications:</strong> ${escapeHtml(p.meds)}<br>` +
-                `<strong>Allergies:</strong> ${escapeHtml(p.allergies)}`;
+                `<strong>Diagnoses:</strong> ${escapeHtml(p.diagnoses || "None")}<br>` +
+                `<strong>Medications:</strong> ${escapeHtml(p.meds || "None")}<br>` +
+                `<strong>Allergies:</strong> ${escapeHtml(p.allergies || "None")}`;
 
-            document.getElementById("profName").value = p.name;
-            document.getElementById("profSchool").value = p.school;
-            document.getElementById("profDiag").value = p.diagnoses;
-            document.getElementById("profMeds").value = p.meds;
-            document.getElementById("profAllergies").value = p.allergies;
-            document.getElementById("profLabs").value = p.labs;
-            document.getElementById("profFamily").value = p.family;
+            document.getElementById("profName").value = p.name || "";
+            document.getElementById("profSchool").value = p.school || "";
+            document.getElementById("profDiag").value = p.diagnoses || "None";
+            document.getElementById("profMeds").value = p.meds || "None";
+            document.getElementById("profAllergies").value = p.allergies || "None";
+            document.getElementById("profLabs").value = p.labs || "None";
+            document.getElementById("profFamily").value = p.family || "None";
 
-            document.getElementById("aiApiKey").value = cfg.apiKey;
-            document.getElementById("aiModel").value = cfg.model || "gemini-3.5-flash-lite";
+            document.getElementById("aiApiKey").value = cfg.apiKey || "";
+            document.getElementById("aiModel").value = cfg.model || defaultAiModel;
             updateAiStatusUI();
         }
 
@@ -938,14 +2181,31 @@
         }
 
         // ---------- Navigation & Language ----------
-        function setLang(code, btn) {
-            lang = code;
-            document.querySelectorAll(".lang-btn").forEach(b => b.classList.remove("active"));
-            btn.classList.add("active");
+        function applyLangUI() {
+            document.querySelectorAll(".lang-btn").forEach(b => {
+                const match = b.getAttribute("onclick") || "";
+                b.classList.toggle("active", match.includes(`'${lang}'`));
+            });
             document.getElementById("chatInput").placeholder = i18n[lang].placeholder;
+        }
+
+        async function setLang(code, btn) {
+            if (!i18n[code]) return;
+            lang = code;
+            applyLangUI();
+            if (btn) {
+                document.querySelectorAll(".lang-btn").forEach(b => b.classList.remove("active"));
+                btn.classList.add("active");
+            }
             renderProfile();
-            if (sessionTranscript.length === 0) resetChat();
+            if (sessionTranscript.length === 0) renderChatFromState();
             else showToast(`Replies switched to ${i18n[lang].name}.`);
+
+            if (currentUser) {
+                await saveUserFields({ preferences: { lang, aiModel } });
+            } else {
+                safeSetString("gurocare_lang", lang);
+            }
         }
 
         function switchTab(tab) {
@@ -955,6 +2215,7 @@
                 b.classList.toggle("active", b.dataset.tab === tab);
             });
             if (tab === "history") renderHistory();
+            if (tab === "profile") renderAccountUI();
         }
 
         // ---------- Chat UI ----------
@@ -984,19 +2245,55 @@
             });
         }
 
-        function resetChat() {
+        function renderChatFromState() {
+            const box = document.getElementById("chatBox");
+            box.innerHTML = "";
+            addMsg(i18n[lang].welcome, "bot");
+
+            if (!sessionTranscript.length) {
+                setChips(i18n[lang].chips);
+                return;
+            }
+
+            setChips([]);
+            const lastBotIdx = [...sessionTranscript]
+                .map((m, i) => (m.role === "GUROCare AI" ? i : -1))
+                .filter(i => i >= 0)
+                .pop();
+
+            sessionTranscript.forEach((m, idx) => {
+                if (m.role === "Teacher") {
+                    addMsg(m.text, "user");
+                } else {
+                    let html = "";
+                    const hasFinalRisk = idx === lastBotIdx && lastRiskLabel && lastRiskLabel !== "Pending Assessment";
+                    if (hasFinalRisk) {
+                        html += `<span class="badge ${escapeHtml(lastRiskLevel || "mod")}">${escapeHtml(lastRiskLabel)}</span><br>`;
+                    }
+                    html += formatAiText(m.text);
+                    if (hasFinalRisk) {
+                        html += `<br><button class="btn-secondary" onclick="saveCurrentAssessment()">Save &amp; View Clinic Summary</button>`;
+                    }
+                    addMsg(html, "bot", true);
+                }
+            });
+        }
+
+        function resetChat(shouldPersist = false) {
             previousInteractionId = null;
             sessionTranscript = [];
             lastRiskLevel = "mod";
             lastRiskLabel = "Pending Assessment";
-            document.getElementById("chatBox").innerHTML = "";
-            addMsg(i18n[lang].welcome, "bot");
-            setChips(i18n[lang].chips);
+            lastChatSignature = "";
+            renderChatFromState();
+            if (shouldPersist && currentUser) {
+                persistActiveChat();
+            }
         }
 
         function startQuickCheck(text) {
             switchTab("chat");
-            resetChat();
+            resetChat(false);
             document.getElementById("chatInput").value = text;
             sendMessage();
         }
@@ -1017,13 +2314,13 @@
                 "- Keep replies compact (short paragraphs or bullet points).",
                 "- When you have enough information to give a triage assessment OR when you spot red flags, clearly state the risk level and recommended next steps (self-care, clinic/school nurse check, or urgent hospital care), and end your message with EXACTLY ONE tag on its own line: [[RISK:LOW]], [[RISK:MOD]], or [[RISK:HIGH]].",
                 "AUTHORIZED TEACHER HEALTH PROFILE:",
-                `- Name: ${p.name}`,
-                `- School: ${p.school}`,
-                `- Previous Diagnoses: ${p.diagnoses}`,
-                `- Current Medications: ${p.meds}`,
-                `- Allergies: ${p.allergies}`,
-                `- Recent Lab Tests: ${p.labs}`,
-                `- Family History: ${p.family}`
+                `- Name: ${p.name || "Teacher"}`,
+                `- School: ${p.school || "Not specified"}`,
+                `- Previous Diagnoses: ${p.diagnoses || "None"}`,
+                `- Current Medications: ${p.meds || "None"}`,
+                `- Allergies: ${p.allergies || "None"}`,
+                `- Recent Lab Tests: ${p.labs || "None"}`,
+                `- Family History: ${p.family || "None"}`
             ].join("\n");
         }
 
@@ -1088,7 +2385,7 @@
             const typingEl = addMsg("GUROCare AI is thinking...", "bot typing");
 
             const payload = {
-                model: cfg.model || "gemini-3.5-flash-lite",
+                model: cfg.model || defaultAiModel,
                 input: text,
                 system_instruction: buildSystemInstruction()
             };
@@ -1143,6 +2440,10 @@
                 }
 
                 addMsg(html, "bot", true);
+
+                if (currentUser) {
+                    await persistActiveChat();
+                }
             } catch (err) {
                 typingEl.remove();
                 addMsg(`Network error: ${err.message || "Check your internet connection."}`, "error");
@@ -1176,26 +2477,47 @@
         }
 
         // ---------- History & Summary ----------
-        function saveCurrentAssessment() {
+        async function saveCurrentAssessment() {
             if (sessionTranscript.length === 0) {
                 showToast("Start a chat first to save a summary.");
                 return;
             }
             const firstUser = sessionTranscript.find(m => m.role === "Teacher");
             const lastBot = [...sessionTranscript].reverse().find(m => m.role === "GUROCare AI");
+            const nowMs = Date.now();
             const record = {
-                date: new Date().toLocaleString(),
+                date: new Date(nowMs).toLocaleString(),
+                createdAtMs: nowMs,
                 symptom: firstUser ? firstUser.text : "Symptom check",
                 level: lastRiskLevel,
                 label: lastRiskLabel,
                 summary: lastBot ? lastBot.text : "Chat saved before triage completed.",
                 transcript: sessionTranscript.map(m => `${m.role}: ${m.text}`).join("\n\n")
             };
-            const hist = getHistory();
-            hist.unshift(record);
-            safeSet("gurocare_history", hist);
-            showSummary(0);
-            showToast("Saved to History.");
+
+            if (currentUser && fb) {
+                setSyncStatus("syncing");
+                try {
+                    const { db, fsMod } = fb;
+                    const ref = await fsMod.addDoc(
+                        fsMod.collection(db, "users", currentUser.uid, "assessments"),
+                        { ...record, createdAt: fsMod.serverTimestamp() }
+                    );
+                    historyItems = [{ id: ref.id, ...record }, ...historyItems.filter(i => i.id !== ref.id)];
+                    setSyncStatus("synced");
+                    showSummary(0);
+                    showToast("Saved to cloud history.");
+                } catch (err) {
+                    console.error("Save assessment error:", err);
+                    setSyncStatus("error");
+                    showToast("Could not save assessment to cloud.");
+                }
+            } else {
+                historyItems.unshift(record);
+                safeSet("gurocare_history", historyItems);
+                showSummary(0);
+                showToast("Saved to local history.");
+            }
         }
 
         function renderHistory() {
@@ -1210,16 +2532,105 @@
         <span class="badge ${escapeHtml(item.level || "mod")}">${escapeHtml(item.label || "Assessment")}</span>
         <h4>${escapeHtml(item.symptom)}</h4>
         <p style="margin-top:3px; font-size:11px;">${escapeHtml(item.date)}</p>
-        <button class="btn-secondary" onclick="showSummary(${idx})">Pre-Consultation Summary</button>
+        <div class="history-actions">
+            <button class="btn-secondary" onclick="showSummary(${idx})">Pre-Consultation Summary</button>
+            <button class="btn-link-danger" onclick="promptDeleteAssessment(${idx})">Delete</button>
+        </div>
       </div>
     `).join("");
         }
 
-        function clearHistory() {
-            if (!getHistory().length) return;
-            safeSet("gurocare_history", []);
-            renderHistory();
-            showToast("History cleared.");
+        function openConfirmModal(title, message, onConfirm) {
+            document.getElementById("confirmTitle").textContent = title;
+            document.getElementById("confirmMessage").textContent = message;
+            pendingConfirmAction = onConfirm;
+            document.getElementById("confirmYesBtn").onclick = async () => {
+                const action = pendingConfirmAction;
+                closeConfirmModal();
+                if (typeof action === "function") await action();
+            };
+            document.getElementById("confirmModal").classList.add("open");
+        }
+
+        function closeConfirmModal() {
+            pendingConfirmAction = null;
+            document.getElementById("confirmModal").classList.remove("open");
+        }
+
+        function promptDeleteAssessment(idx) {
+            const item = historyItems[idx];
+            if (!item) return;
+            openConfirmModal(
+                "Delete Assessment?",
+                `Remove "${item.symptom}" from your assessment history? This cannot be undone.`,
+                () => deleteAssessment(idx)
+            );
+        }
+
+        async function deleteAssessment(idx) {
+            const item = historyItems[idx];
+            if (!item) return;
+            if (currentUser && fb && item.id) {
+                setSyncStatus("syncing");
+                try {
+                    const { db, fsMod } = fb;
+                    await fsMod.deleteDoc(fsMod.doc(db, "users", currentUser.uid, "assessments", item.id));
+                    historyItems = historyItems.filter(h => h.id !== item.id);
+                    renderHistory();
+                    setSyncStatus("synced");
+                    showToast("Assessment deleted.");
+                } catch (err) {
+                    console.error("Delete assessment error:", err);
+                    setSyncStatus("error");
+                    showToast("Could not delete assessment.");
+                }
+            } else {
+                historyItems.splice(idx, 1);
+                safeSet("gurocare_history", historyItems);
+                renderHistory();
+                showToast("Assessment deleted.");
+            }
+        }
+
+        function promptClearHistory() {
+            if (!historyItems.length) return;
+            openConfirmModal(
+                "Clear All History?",
+                currentUser
+                    ? "Delete all saved assessments from your Firebase account? This cannot be undone."
+                    : "Delete all locally saved assessments?",
+                clearHistory
+            );
+        }
+
+        async function clearHistory() {
+            if (!historyItems.length) return;
+            if (currentUser && fb) {
+                setSyncStatus("syncing");
+                try {
+                    const { db, fsMod } = fb;
+                    const snap = await fsMod.getDocs(fsMod.collection(db, "users", currentUser.uid, "assessments"));
+                    const docs = snap.docs;
+                    for (let i = 0; i < docs.length; i += 400) {
+                        const batch = fsMod.writeBatch(db);
+                        docs.slice(i, i + 400).forEach(d => batch.delete(d.ref));
+                        await batch.commit();
+                    }
+                    historyItems = [];
+                    renderHistory();
+                    setSyncStatus("synced");
+                    showToast("Cloud history cleared.");
+                } catch (err) {
+                    console.error("Clear history error:", err);
+                    setSyncStatus("error");
+                    showToast("Could not clear history.");
+                }
+            } else {
+                historyItems = [];
+                safeSet("gurocare_history", []);
+                renderHistory();
+                showToast("History cleared.");
+            }
         }
 
         function showSummary(idx) {
@@ -1229,19 +2640,19 @@
             document.getElementById("modalText").textContent =
                 `GUROCare Pre-Consultation Summary
 ---------------------------------
-Patient: ${p.name}
-School: ${p.school}
+Patient: ${p.name || "Teacher"}
+School: ${p.school || "Not specified"}
 Date: ${item.date}
 
 Initial Concern: ${item.symptom}
 Triage Level: ${item.label}
 
 Authorized Health History
-- Diagnoses: ${p.diagnoses}
-- Medications: ${p.meds}
-- Allergies: ${p.allergies}
-- Recent Labs: ${p.labs}
-- Family History: ${p.family}
+- Diagnoses: ${p.diagnoses || "None"}
+- Medications: ${p.meds || "None"}
+- Allergies: ${p.allergies || "None"}
+- Recent Labs: ${p.labs || "None"}
+- Family History: ${p.family || "None"}
 
 Latest GUROCare Guidance
 ${item.summary}
@@ -1266,8 +2677,7 @@ ${item.summary}
         }
 
         // Init
-        renderProfile();
-        resetChat();
+        initApp();
     </script>
 </body>
 
