@@ -1,8 +1,8 @@
 # GUROCare for Android
 
 A Trusted Web Activity: the app opens https://tompongfitz.github.io/GUROCare/ full screen in the
-phone's browser engine. Updates to the site reach the app without a new APK. It needs a connection,
-and a phone with Chrome or another browser that supports Trusted Web Activities.
+phone's browser engine. Updates to the site reach the app without a new APK. It needs Android 7 or newer, a connection,
+and Chrome or another browser that supports Trusted Web Activities.
 
 ## Build in Android Studio
 1. **File > Open** and choose this `android` folder. Let Gradle sync, and install any SDK it asks for.
