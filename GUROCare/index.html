@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content" />
     <meta name="theme-color" content="#FFFFFF" />
     <title>GUROCare — AI Health Companion for DepEd Teachers</title>
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -30,11 +30,11 @@
             --urgent: #B42318;
             --urgent-soft: #FDEDEC;
             --urgent-line: #F5C6C2;
-            --radius-sm: 8px;
-            --radius: 12px;
+            --radius-sm: 12px;
+            --radius: 16px;
             --shadow-sm: 0 1px 2px rgba(15, 23, 42, .06), 0 1px 3px rgba(15, 23, 42, .05);
             --shadow-md: 0 8px 24px rgba(15, 23, 42, .12);
-            --touch: 44px;
+            --touch: 48px;
             --ease: cubic-bezier(.2, .7, .3, 1);
         }
 
@@ -134,8 +134,8 @@
 
         .nav-list {
             display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 4px;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 2px;
         }
 
         .nav-btn {
@@ -144,7 +144,7 @@
             align-items: center;
             justify-content: center;
             gap: 2px;
-            min-height: 52px;
+            min-height: 56px;
             background: none;
             border: none;
             border-radius: var(--radius);
@@ -163,23 +163,18 @@
             color: var(--primary-ink);
         }
 
-        /* Header */
-        .header {
+        /* Top app bar */
+        .app-bar {
             flex-shrink: 0;
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px 12px;
-            padding: calc(10px + env(safe-area-inset-top, 0px)) 16px 10px;
-            background: var(--surface);
-            border-bottom: 1px solid var(--border);
-        }
-
-        .brand {
             display: flex;
             align-items: center;
             gap: 10px;
+            min-height: 64px;
+            padding: calc(6px + env(safe-area-inset-top, 0px)) calc(8px + env(safe-area-inset-right, 0px)) 6px calc(16px + env(safe-area-inset-left, 0px));
+            background: var(--surface);
+            box-shadow: var(--shadow-sm);
+            position: relative;
+            z-index: 2;
         }
 
         .brand-logo {
@@ -189,7 +184,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            border-radius: 10px;
+            border-radius: 12px;
             background: var(--primary);
             color: #fff;
         }
@@ -197,7 +192,6 @@
         .brand-name {
             font-size: 17px;
             font-weight: 700;
-            letter-spacing: -.01em;
             line-height: 1.2;
         }
 
@@ -205,46 +199,27 @@
             display: block;
             font-size: 12px;
             color: var(--muted);
-            line-height: 1.3;
         }
 
-        .header .brand-tag {
-            display: none;
+        .app-bar-text {
+            flex: 1;
+            min-width: 0;
         }
 
-        .lang-pills {
-            display: flex;
-            gap: 2px;
-            padding: 3px;
-            border-radius: var(--radius);
-            background: var(--subtle);
-        }
-
-        .lang-btn {
-            min-width: var(--touch);
-            min-height: 38px;
-            padding: 0 10px;
-            border: none;
-            border-radius: var(--radius-sm);
-            background: none;
-            color: var(--muted);
-            font-size: 12px;
+        .app-bar-title {
+            overflow: hidden;
+            white-space: nowrap;
+            text-overflow: ellipsis;
+            font-size: 19px;
             font-weight: 700;
-            transition: background-color .2s var(--ease), color .2s var(--ease);
-        }
-
-        .lang-btn.active {
-            background: var(--surface);
-            color: var(--primary-ink);
-            box-shadow: var(--shadow-sm);
+            letter-spacing: -.015em;
+            line-height: 1.3;
         }
 
         .sync-row {
             display: flex;
             align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            width: 100%;
+            gap: 8px;
             min-width: 0;
         }
 
@@ -260,13 +235,13 @@
         .sync-pill {
             display: inline-flex;
             align-items: center;
-            gap: 6px;
+            gap: 5px;
             flex-shrink: 0;
-            padding: 3px 10px;
+            padding: 1px 8px;
             border-radius: 999px;
             background: var(--subtle);
             color: var(--muted);
-            font-size: 12px;
+            font-size: 11px;
             font-weight: 600;
         }
 
@@ -286,39 +261,79 @@
         }
 
         .sync-dot {
-            width: 7px;
-            height: 7px;
+            width: 6px;
+            height: 6px;
             border-radius: 50%;
             background: currentColor;
         }
 
-        .disclaimer-bar {
-            flex-shrink: 0;
+        .bar-btn {
             display: flex;
-            align-items: flex-start;
+            align-items: center;
             justify-content: center;
-            gap: 8px;
-            padding: 7px 16px;
-            background: var(--subtle);
-            color: var(--muted);
+            gap: 4px;
+            min-width: var(--touch);
+            height: var(--touch);
+            flex-shrink: 0;
+            border: none;
+            border-radius: var(--radius-sm);
+            background: none;
+            color: var(--primary-ink);
             font-size: 12px;
-            line-height: 1.4;
+            font-weight: 700;
         }
 
-        .disclaimer-bar .icon {
-            width: 15px;
-            height: 15px;
-            margin-top: 1px;
+        .bar-btn:hover,
+        .bar-btn:active {
+            background: var(--primary-soft);
+        }
+
+        /* Quick actions appear only on their own screen */
+        .bar-btn[data-for] {
+            display: none;
+        }
+
+        [data-view="chat"] .bar-btn[data-for="chat"],
+        [data-view="history"] .bar-btn[data-for="history"] {
+            display: flex;
+        }
+
+        /* Safety notice */
+        .disclaimer {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 12px 14px;
+            border-radius: var(--radius-sm);
+            background: var(--subtle);
+            color: var(--muted);
+            font-size: 12.5px;
+            line-height: 1.45;
+        }
+
+        .disclaimer .icon {
+            width: 18px;
+            height: 18px;
+        }
+
+        .chat-disclaimer {
+            flex-shrink: 0;
+            color: var(--muted);
+            font-size: 11.5px;
+            line-height: 1.35;
+            text-align: center;
         }
 
         /* Content and views */
         .content {
             flex: 1;
             min-height: 0;
-            overflow-y: auto;
+            overflow: hidden auto;
+            overscroll-behavior: contain;
             display: flex;
             flex-direction: column;
-            padding: 16px;
+            padding: 16px calc(16px + env(safe-area-inset-right, 0px)) 16px calc(16px + env(safe-area-inset-left, 0px));
+            scroll-padding-block: 16px 88px;
         }
 
         .view {
@@ -326,13 +341,22 @@
             flex-direction: column;
             gap: 16px;
             width: 100%;
-            max-width: 880px;
+            max-width: 720px;
             margin: 0 auto;
         }
 
         .view.active {
             display: flex;
-            animation: view-in .24s var(--ease);
+            animation: view-in .26s var(--ease);
+        }
+
+        /* Screens slide in from the side they sit on in the tab bar */
+        [data-direction="forward"] .view.active {
+            animation-name: slide-from-right;
+        }
+
+        [data-direction="back"] .view.active {
+            animation-name: slide-from-left;
         }
 
         @keyframes view-in {
@@ -342,24 +366,30 @@
             }
         }
 
+        @keyframes slide-from-right {
+            from {
+                opacity: 0;
+                transform: translateX(28px);
+            }
+        }
+
+        @keyframes slide-from-left {
+            from {
+                opacity: 0;
+                transform: translateX(-28px);
+            }
+        }
+
+        @keyframes sheet-up {
+            from {
+                transform: translateY(100%);
+            }
+        }
+
         #view-chat.active {
             flex: 1;
             min-height: 0;
             gap: 10px;
-        }
-
-        .page-head {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-        }
-
-        .page-title {
-            font-size: 22px;
-            font-weight: 700;
-            letter-spacing: -.02em;
-            line-height: 1.25;
         }
 
         /* ---------- Cards ---------- */
@@ -435,7 +465,7 @@
             display: flex;
             padding: 9px;
             margin-bottom: 8px;
-            border-radius: 10px;
+            border-radius: 12px;
             background: var(--primary-soft);
             color: var(--primary-ink);
         }
@@ -480,7 +510,7 @@
         .local-mode-btn {
             min-height: var(--touch);
             padding: 9px 16px;
-            border-radius: 10px;
+            border-radius: 12px;
             border: 1px solid transparent;
             font-size: 14px;
             font-weight: 600;
@@ -578,11 +608,6 @@
             justify-content: space-between;
             gap: 8px;
             flex-shrink: 0;
-        }
-
-        .toolbar-actions {
-            display: flex;
-            gap: 8px;
         }
 
         .ai-status {
@@ -701,7 +726,7 @@
         .chat-input-bar input {
             flex: 1;
             min-width: 0;
-            height: 48px;
+            height: var(--touch);
             padding: 0 16px;
             background: var(--surface);
             border: 1px solid var(--border-strong);
@@ -774,11 +799,11 @@
         .field input,
         .field select {
             width: 100%;
-            height: var(--touch);
+            height: 52px;
             padding: 0 12px;
             background: var(--surface);
             border: 1px solid var(--border-strong);
-            border-radius: 10px;
+            border-radius: 12px;
             font-size: 16px;
             transition: border-color .2s var(--ease), box-shadow .2s var(--ease);
         }
@@ -1040,9 +1065,10 @@
             overflow-y: auto;
             padding: 22px 20px calc(22px + env(safe-area-inset-bottom, 0px));
             background: var(--surface);
-            border-radius: var(--radius) var(--radius) 0 0;
+            border-radius: 24px 24px 0 0;
             box-shadow: var(--shadow-md);
-            animation: view-in .24s var(--ease);
+            animation: sheet-up .3s var(--ease);
+            overscroll-behavior: contain;
         }
 
         .modal .section-title {
@@ -1070,6 +1096,67 @@
             overflow-wrap: anywhere;
         }
 
+        .sheet-handle {
+            width: 40px;
+            height: 4px;
+            margin: -10px auto 14px;
+            border-radius: 2px;
+            background: var(--border);
+        }
+
+        .sheet-list {
+            display: grid;
+            gap: 8px;
+            margin-top: 14px;
+        }
+
+        .lang-btn {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            min-height: 56px;
+            padding: 0 16px;
+            border: none;
+            border-radius: var(--radius-sm);
+            background: var(--subtle);
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .lang-btn .icon {
+            visibility: hidden;
+        }
+
+        .lang-btn.active {
+            background: var(--primary-soft);
+            color: var(--primary-ink);
+        }
+
+        .lang-btn.active .icon {
+            visibility: visible;
+        }
+
+        /* Save stays within thumb reach while the form scrolls */
+        .sticky-save {
+            position: sticky;
+            bottom: -16px;
+            margin: 0 -18px -18px;
+            padding: 12px 18px 16px;
+            background: var(--surface);
+            border-top: 1px solid var(--border);
+            border-radius: 0 0 var(--radius) var(--radius);
+        }
+
+        .button-stack {
+            display: grid;
+            gap: 10px;
+        }
+
+        .key-status.rejected {
+            background: var(--urgent-soft);
+            color: var(--urgent);
+        }
+
         .modal-actions {
             display: flex;
             gap: 10px;
@@ -1088,13 +1175,13 @@
 
         .toast {
             position: absolute;
-            bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+            bottom: calc(88px + env(safe-area-inset-bottom, 0px));
             left: 50%;
             z-index: 60;
             width: max-content;
             max-width: calc(100% - 32px);
             padding: 10px 16px;
-            border-radius: 10px;
+            border-radius: 12px;
             background: var(--text);
             color: #fff;
             box-shadow: var(--shadow-md);
@@ -1158,7 +1245,7 @@
             width: 100%;
             max-width: 440px;
             margin: auto;
-            padding: 28px 16px;
+            padding: calc(28px + env(safe-area-inset-top, 0px)) 16px calc(28px + env(safe-area-inset-bottom, 0px));
             display: flex;
             flex-direction: column;
             gap: 16px;
@@ -1201,7 +1288,7 @@
         }
 
         .auth-tab {
-            min-height: 40px;
+            min-height: var(--touch);
             background: none;
             border: none;
             border-radius: var(--radius-sm);
@@ -1373,20 +1460,9 @@
                 padding: 0;
             }
 
-            .header {
-                flex-wrap: nowrap;
-                padding: 12px 24px;
-            }
-
-            .header .brand {
-                display: none;
-            }
-
-            .sync-row {
-                order: -1;
-                width: auto;
-                flex: 1;
-                justify-content: flex-start;
+            .app-bar {
+                padding-left: 32px;
+                padding-right: 24px;
             }
 
             .content {
@@ -1409,6 +1485,11 @@
             .modal {
                 border-radius: var(--radius);
                 padding-bottom: 22px;
+                animation-name: view-in;
+            }
+
+            .sheet-handle {
+                display: none;
             }
 
             .toast {
@@ -1416,58 +1497,40 @@
             }
         }
 
-        /* Phones: give the content more height */
+        /* The chat app bar has two extra actions; drop the email there rather than clip it */
         @media (max-width: 479px) {
-            .disclaimer-bar {
-                justify-content: flex-start;
-                padding: 5px 16px;
-                font-size: 11px;
-                line-height: 1.35;
-            }
-
-            .chat-toolbar .mini-btn .icon {
+            [data-view="chat"] #headerAccountLabel {
                 display: none;
-            }
-
-            .chat-toolbar .mini-btn {
-                padding: 8px 10px;
-            }
-
-            .ai-status {
-                padding: 0 10px;
-                font-size: 12px;
-            }
-
-            .toolbar-actions {
-                margin-left: auto;
             }
         }
 
         @media (max-width: 359px) {
-            .lang-btn {
-                min-width: 36px;
-                padding: 0 6px;
+            .app-bar {
+                padding-left: 12px;
+                gap: 6px;
             }
 
-            .brand-logo {
-                width: 32px;
-                height: 32px;
-            }
-
-            .brand {
-                gap: 8px;
-            }
-        }
-
-        /* Short screens (landscape phones): keep the chat usable */
-        @media (max-height: 520px) {
-            .disclaimer-bar {
-                padding-block: 3px;
+            .nav-btn {
                 font-size: 11px;
             }
 
-            #view-chat.active {
-                min-height: 420px;
+            .content {
+                padding-left: 12px;
+                padding-right: 12px;
+            }
+        }
+
+        /* On-screen keyboard open: hand its space to the form */
+        @media (max-width: 767px) {
+            .kb-open .app-nav,
+            .kb-open .chips,
+            .kb-open .chat-disclaimer,
+            .kb-open .chat-toolbar {
+                display: none;
+            }
+
+            .kb-open .toast {
+                bottom: 80px;
             }
         }
 
@@ -1492,6 +1555,10 @@
 
     <!-- Icons: Lucide (ISC License), https://lucide.dev -->
     <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+        <symbol id="i-settings" viewBox="0 0 24 24"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" /><circle cx="12" cy="12" r="3" /></symbol>
+        <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /><path d="M2 12h20" /></symbol>
+        <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
+        <symbol id="i-plug" viewBox="0 0 24 24"><path d="M6.3 20.3a2.4 2.4 0 0 0 3.4 0L12 18l-6-6-2.3 2.3a2.4 2.4 0 0 0 0 3.4Z" /><path d="m2 22 3-3" /><path d="M7.5 13.5 10 11" /><path d="M10.5 16.5 13 14" /><path d="m18 3-4 4h6l-4 4" /></symbol>
         <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" /><path d="M3.22 13H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27" /></symbol>
         <symbol id="i-home" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></symbol>
         <symbol id="i-chat" viewBox="0 0 24 24"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></symbol>
@@ -1534,6 +1601,9 @@
                 <button class="nav-btn" data-tab="profile" title="Profile" onclick="switchTab('profile')">
                     <svg class="icon" aria-hidden="true"><use href="#i-user"/></svg><span>Profile</span>
                 </button>
+                <button class="nav-btn" data-tab="settings" title="Settings" onclick="switchTab('settings')">
+                    <svg class="icon" aria-hidden="true"><use href="#i-settings"/></svg><span>Settings</span>
+                </button>
             </div>
             <button class="nav-btn nav-toggle" id="navToggle" title="Collapse sidebar" aria-expanded="true"
                 onclick="toggleSidebar()">
@@ -1542,30 +1612,25 @@
         </nav>
 
         <div class="app-main">
-        <header class="header">
-            <div class="brand">
-                <div class="brand-logo"><svg class="icon" aria-hidden="true"><use href="#i-pulse"/></svg></div>
-                <div>
-                    <h1 class="brand-name">GUROCare</h1>
-                    <span class="brand-tag">AI Health Companion for DepEd Teachers</span>
+        <header class="app-bar">
+            <div class="brand-logo"><svg class="icon" aria-hidden="true"><use href="#i-pulse"/></svg></div>
+            <div class="app-bar-text">
+                <h1 class="app-bar-title" id="appBarTitle">GUROCare</h1>
+                <div class="sync-row">
+                    <span class="sync-pill local" id="syncPill" role="status"><span class="sync-dot"></span><span
+                            id="syncText">Local</span></span>
+                    <span id="headerAccountLabel">Not signed in</span>
                 </div>
             </div>
-            <div class="lang-pills" role="group" aria-label="Language">
-                <button class="lang-btn active" aria-pressed="true" onclick="setLang('en', this)">EN</button>
-                <button class="lang-btn" aria-pressed="false" onclick="setLang('fil', this)">FIL</button>
-                <button class="lang-btn" aria-pressed="false" onclick="setLang('ceb', this)">CEB</button>
-            </div>
-            <div class="sync-row">
-                <span id="headerAccountLabel">Not signed in</span>
-                <span class="sync-pill local" id="syncPill" role="status"><span class="sync-dot"></span><span
-                        id="syncText">Local</span></span>
-            </div>
+            <button class="bar-btn" data-for="chat" aria-label="Save summary" title="Save Summary"
+                onclick="saveCurrentAssessment()"><svg class="icon" aria-hidden="true"><use href="#i-save"/></svg></button>
+            <button class="bar-btn" data-for="chat" aria-label="New chat" title="New Chat"
+                onclick="resetChat(true)"><svg class="icon" aria-hidden="true"><use href="#i-new"/></svg></button>
+            <button class="bar-btn" data-for="history" aria-label="Clear all history" title="Clear All"
+                onclick="promptClearHistory()"><svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg></button>
+            <button class="bar-btn" aria-label="Change language" title="Language" aria-haspopup="dialog"
+                onclick="openLangSheet()"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg><span id="langCode">EN</span></button>
         </header>
-        <div class="disclaimer-bar">
-            <svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>
-            <span>GUROCare does not replace doctors, diagnose diseases, or prescribe medications. It helps teachers make
-                informed care decisions.</span>
-        </div>
 
         <!-- Main Content -->
         <main class="content">
@@ -1578,6 +1643,12 @@
                         <button class="btn-primary" onclick="importLocalDataToCloud()">Import to Cloud</button>
                         <button class="btn-secondary" onclick="dismissMigrationBanner()">Dismiss</button>
                     </div>
+                </div>
+
+                <div class="disclaimer">
+                    <svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>
+                    <span>GUROCare does not replace doctors, diagnose diseases, or prescribe medications. It helps
+                        teachers make informed care decisions.</span>
                 </div>
 
                 <div class="card teacher-card">
@@ -1625,14 +1696,12 @@
             <section id="view-chat" class="view">
                 <div class="chat-toolbar">
                     <button class="ai-status missing" id="aiStatusPill" onclick="openAiSettings()">Add Gemini API Key</button>
-                    <div class="toolbar-actions">
-                        <button class="mini-btn" onclick="saveCurrentAssessment()"><svg class="icon" aria-hidden="true"><use href="#i-save"/></svg>Save Summary</button>
-                        <button class="mini-btn" onclick="resetChat(true)"><svg class="icon" aria-hidden="true"><use href="#i-new"/></svg>New Chat</button>
-                    </div>
                 </div>
 
                 <div class="chat-scroll" id="chatBox" role="log" aria-live="polite" aria-label="Conversation"></div>
                 <div class="chips" id="chatChips"></div>
+
+                <p class="chat-disclaimer">Not a doctor or a diagnosis. For urgent symptoms, seek medical care now.</p>
 
                 <div class="chat-input-bar">
                     <button class="icon-btn" id="micBtn" title="Voice Input" aria-label="Voice input" onclick="triggerVoice()"><svg class="icon" aria-hidden="true"><use href="#i-mic"/></svg></button>
@@ -1644,77 +1713,11 @@
 
             <!-- HISTORY VIEW -->
             <section id="view-history" class="view">
-                <div class="page-head">
-                    <h2 class="page-title">Assessment History</h2>
-                    <button class="mini-btn" onclick="promptClearHistory()"><svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg>Clear All</button>
-                </div>
                 <div id="historyList"></div>
             </section>
 
-            <!-- PROFILE & AI SETTINGS VIEW -->
+            <!-- HEALTH PROFILE VIEW -->
             <section id="view-profile" class="view">
-                <h2 class="page-title">Profile &amp; Settings</h2>
-                <div class="card" id="accountCard">
-                    <h3 class="section-title">Account &amp; Cloud Sync</h3>
-                    <div class="account-row">
-                        <div class="avatar" id="accountAvatar">G</div>
-                        <div class="account-meta">
-                            <h3 id="accountDisplayName">Local Mode</h3>
-                            <p id="accountEmail">Data stored on this device only</p>
-                            <span class="provider-badge" id="accountProviderBadge">Offline Demo</span>
-                        </div>
-                    </div>
-                    <div class="account-actions">
-                        <button class="btn-secondary" id="accountResetPwdBtn" style="display:none;"
-                            onclick="sendResetFromProfile()">Reset Password</button>
-                        <button class="btn-secondary" id="accountImportBtn" style="display:none;"
-                            onclick="importLocalDataToCloud()">Import Local Data</button>
-                        <button class="btn-secondary" id="accountSignInBtn" style="display:none;"
-                            onclick="openAuthFromLocal()">Sign In / Sync</button>
-                        <button class="btn-danger-outline" id="accountSignOutBtn" style="display:none;"
-                            onclick="handleSignOut()">Sign Out</button>
-                    </div>
-                    <p class="hint-text" id="accountSyncHint">
-                        Sign in to back up your health profile, language preference, chat, and assessment history to
-                        Firebase.
-                    </p>
-                    <div class="danger-zone" id="accountDangerZone" style="display:none;">
-                        <span>Permanently delete this
-                            account and all synced health data.</span>
-                        <button class="btn-danger-outline" id="accountDeleteBtn" onclick="openDeleteAccountModal()">Delete
-                            Account</button>
-                    </div>
-                </div>
-
-                <div class="card" id="aiSettingsCard">
-                    <h3 class="section-title">Gemini AI Settings</h3>
-                    <div class="field">
-                        <label for="aiApiKey">Gemini API Key (device-only — never uploaded to Firebase)</label>
-                        <div class="secret-field">
-                            <input type="password" id="aiApiKey" placeholder="Paste key from Google AI Studio..."
-                                autocomplete="off" spellcheck="false" autocapitalize="off" data-lpignore="true"
-                                aria-describedby="apiKeyStatus" oninput="updateApiKeyStatus()" />
-                            <button type="button" class="icon-btn" id="apiKeyToggle" aria-label="Show API key"
-                                aria-pressed="false" title="Show API key" onclick="toggleApiKeyVisibility()"><svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg></button>
-                        </div>
-                        <div class="key-status" id="apiKeyStatus" role="status"><svg class="icon" aria-hidden="true"><use href="#i-key"/></svg><span id="apiKeyStatusText">No key saved on this device</span></div>
-                    </div>
-                    <div class="field">
-                        <label for="aiModel">Model (synced to your account)</label>
-                        <select id="aiModel">
-                            <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (Fastest / Lowest Cost)</option>
-                            <option value="gemini-3.8-flash">gemini-3.8-flash (Balanced)</option>
-                            <option value="gemini-4-hydrogen">gemini-4-hydrogen (Strongest Free Tier)</option>
-                        </select>
-                    </div>
-                    <button class="btn-primary" onclick="saveAiConfig()">Save AI Settings</button>
-                    <p class="hint-text">
-                        Get a key from Google AI Studio (aistudio.google.com). For security, your API key stays only in
-                        this browser and is not stored in the cloud. For public rollout, move Gemini calls behind a
-                        backend server.
-                    </p>
-                </div>
-
                 <div class="card">
                     <h3 class="section-title">My Health Profile (Authorized)</h3>
                     <div class="form-grid">
@@ -1748,15 +1751,110 @@
                         <input type="text" id="profFamily" placeholder="e.g., Hypertension" />
                     </div>
                     </div>
-                    <button class="btn-primary" id="saveProfileBtn" onclick="saveProfile()">Save Health Profile</button>
+                    <div class="sticky-save">
+                        <button class="btn-primary" id="saveProfileBtn" onclick="saveProfile()">Save Health Profile</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SETTINGS VIEW -->
+            <section id="view-settings" class="view">
+                <div class="card" id="aiSettingsCard">
+                    <h3 class="section-title">Gemini AI Settings</h3>
+                    <div class="field">
+                        <label for="aiApiKey">Gemini API Key (device-only — never uploaded to Firebase)</label>
+                        <div class="secret-field">
+                            <input type="password" id="aiApiKey" placeholder="Paste key from Google AI Studio..."
+                                autocomplete="off" spellcheck="false" autocapitalize="off" data-lpignore="true"
+                                aria-describedby="apiKeyStatus" oninput="updateApiKeyStatus()" />
+                            <button type="button" class="icon-btn" id="apiKeyToggle" aria-label="Show API key"
+                                aria-pressed="false" title="Show API key" onclick="toggleApiKeyVisibility()"><svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg></button>
+                        </div>
+                        <div class="key-status" id="apiKeyStatus" role="status"><svg class="icon" aria-hidden="true"><use href="#i-key"/></svg><span id="apiKeyStatusText">No key saved on this device</span></div>
+                    </div>
+                    <div class="field">
+                        <label for="aiModel">Model (synced to your account)</label>
+                        <select id="aiModel">
+                            <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (Fastest / Lowest Cost)</option>
+                            <option value="gemini-3.8-flash">gemini-3.8-flash (Balanced)</option>
+                            <option value="gemini-4-hydrogen">gemini-4-hydrogen (Strongest Free Tier)</option>
+                        </select>
+                    </div>
+                    <div class="button-stack">
+                        <button class="btn-primary" onclick="saveAiConfig()">Save AI Settings</button>
+                        <button class="btn-secondary" id="testKeyBtn" onclick="testGeminiConnection()">Test Connection</button>
+                    </div>
+                    <p class="hint-text">
+                        Get a key from Google AI Studio (aistudio.google.com). For security, your API key stays only in
+                        this browser and is not stored in the cloud. For public rollout, move Gemini calls behind a
+                        backend server.
+                    </p>
+                </div>
+
+                <div class="card" id="accountCard">
+                    <h3 class="section-title">Account &amp; Cloud Sync</h3>
+                    <div class="account-row">
+                        <div class="avatar" id="accountAvatar">G</div>
+                        <div class="account-meta">
+                            <h3 id="accountDisplayName">Local Mode</h3>
+                            <p id="accountEmail">Data stored on this device only</p>
+                            <span class="provider-badge" id="accountProviderBadge">Offline Demo</span>
+                        </div>
+                    </div>
+                    <div class="account-actions">
+                        <button class="btn-secondary" id="accountResetPwdBtn" style="display:none;"
+                            onclick="sendResetFromProfile()">Reset Password</button>
+                        <button class="btn-secondary" id="accountImportBtn" style="display:none;"
+                            onclick="importLocalDataToCloud()">Import Local Data</button>
+                        <button class="btn-secondary" id="accountSignInBtn" style="display:none;"
+                            onclick="openAuthFromLocal()">Sign In / Sync</button>
+                        <button class="btn-danger-outline" id="accountSignOutBtn" style="display:none;"
+                            onclick="handleSignOut()">Sign Out</button>
+                    </div>
+                    <p class="hint-text" id="accountSyncHint">
+                        Sign in to back up your health profile, language preference, chat, and assessment history to
+                        Firebase.
+                    </p>
+                    <div class="danger-zone" id="accountDangerZone" style="display:none;">
+                        <span>Permanently delete this
+                            account and all synced health data.</span>
+                        <button class="btn-danger-outline" id="accountDeleteBtn" onclick="openDeleteAccountModal()">Delete
+                            Account</button>
+                    </div>
+                </div>
+
+                <div class="disclaimer">
+                    <svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>
+                    <span>GUROCare does not replace doctors, diagnose diseases, or prescribe medications. It helps
+                        teachers make informed care decisions.</span>
                 </div>
             </section>
         </main>
         </div><!-- /.app-main -->
 
+        <!-- Language Sheet -->
+        <div class="modal-bg" id="langSheet">
+            <div class="modal" role="dialog" aria-modal="true" aria-labelledby="langTitle">
+                <div class="sheet-handle" aria-hidden="true"></div>
+                <h2 class="section-title" id="langTitle">Language</h2>
+                <div class="sheet-list">
+                    <button class="lang-btn active" aria-pressed="true" onclick="setLang('en', this)">
+                        <span>English</span><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>
+                    </button>
+                    <button class="lang-btn" aria-pressed="false" onclick="setLang('fil', this)">
+                        <span>Filipino (Tagalog)</span><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>
+                    </button>
+                    <button class="lang-btn" aria-pressed="false" onclick="setLang('ceb', this)">
+                        <span>Cebuano (Bisaya)</span><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
         <!-- Summary Modal -->
         <div class="modal-bg" id="summaryModal">
             <div class="modal" role="dialog" aria-modal="true" aria-labelledby="summaryTitle">
+                <div class="sheet-handle" aria-hidden="true"></div>
                 <h2 class="section-title" id="summaryTitle">Pre-Consultation Summary</h2>
                 <pre id="modalText"></pre>
                 <div class="modal-actions">
@@ -1770,6 +1868,7 @@
         <!-- Confirm Clear Modal -->
         <div class="modal-bg" id="confirmModal">
             <div class="modal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+                <div class="sheet-handle" aria-hidden="true"></div>
                 <h2 class="section-title" id="confirmTitle">Confirm Action</h2>
                 <p id="confirmMessage" class="modal-text"></p>
                 <div class="modal-actions">
@@ -1783,6 +1882,7 @@
         <!-- Delete Account Modal -->
         <div class="modal-bg" id="deleteAccountModal">
             <div class="modal" role="dialog" aria-modal="true" aria-labelledby="deleteTitle">
+                <div class="sheet-handle" aria-hidden="true"></div>
                 <h2 class="section-title urgent" id="deleteTitle">Delete Account Permanently</h2>
                 <p class="modal-text">
                     This permanently deletes your GUROCare login (<strong id="deleteAccountEmail"></strong>), synced
@@ -2129,8 +2229,7 @@
         function showAuthOverlay(show) {
             document.getElementById("authOverlay").classList.toggle("open", show);
             // Keep the app behind the sign-in screen out of the tab order
-            document.querySelector(".app-nav").inert = show;
-            document.querySelector(".app-main").inert = show;
+            syncInert();
             if (show) setApiKeyVisible(false);
         }
 
@@ -3028,7 +3127,7 @@
         }
 
         function openAiSettings() {
-            switchTab("profile");
+            switchTab("settings");
             document.getElementById("aiSettingsCard").scrollIntoView({ behavior: "smooth" });
             setTimeout(() => document.getElementById("aiApiKey").focus(), 300);
         }
@@ -3041,6 +3140,7 @@
                 b.classList.toggle("active", on);
                 b.setAttribute("aria-pressed", String(on));
             });
+            document.getElementById("langCode").textContent = lang.toUpperCase();
             document.getElementById("chatInput").placeholder = i18n[lang].placeholder;
         }
 
@@ -3059,7 +3159,19 @@
             }
         }
 
+        const TAB_ORDER = ["home", "chat", "history", "profile", "settings"];
+        const TAB_TITLES = { home: "GUROCare", chat: "Chat", history: "History", profile: "Health Profile", settings: "Settings" };
+
         function switchTab(tab) {
+            const shell = document.querySelector(".app-shell");
+            const from = TAB_ORDER.indexOf(shell.dataset.view || "home");
+            const to = TAB_ORDER.indexOf(tab);
+            if (to !== from) {
+                shell.dataset.direction = to > from ? "forward" : "back";
+                document.querySelector(".content").scrollTop = 0;
+            }
+            shell.dataset.view = tab;
+            document.getElementById("appBarTitle").textContent = TAB_TITLES[tab];
             document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
             document.getElementById(`view-${tab}`).classList.add("active");
             document.querySelectorAll(".nav-btn[data-tab]").forEach(b => {
@@ -3067,9 +3179,9 @@
                 if (b.dataset.tab === tab) b.setAttribute("aria-current", "page");
                 else b.removeAttribute("aria-current");
             });
-            if (tab !== "profile") setApiKeyVisible(false);
+            if (tab !== "settings") setApiKeyVisible(false);
             if (tab === "history") renderHistory();
-            if (tab === "profile") renderAccountUI();
+            if (tab === "settings") renderAccountUI();
         }
 
         // ---------- Chat UI ----------
@@ -3227,7 +3339,7 @@
 
             const cfg = getAiConfig();
             if (!cfg.apiKey) {
-                addMsg("Please add your Gemini API key in Profile → Gemini AI Settings first.", "error");
+                addMsg("Please add your Gemini API key in Settings → Gemini AI Settings first.", "error");
                 return;
             }
 
@@ -3260,6 +3372,7 @@
                 });
 
                 const data = await res.json().catch(() => ({}));
+                noteGeminiResponse(cfg.apiKey, res.status, data);
                 typingEl.remove();
 
                 if (!res.ok) {
@@ -3542,15 +3655,57 @@ ${item.summary}
         }
 
         // ---------- Presentation Helpers ----------
+        // Last known result for a key, held in memory only
+        let geminiCheck = { key: "", state: "" };
+
+        function noteGeminiResponse(key, status, data) {
+            const message = (data && data.error && data.error.message) || "";
+            let state = "";
+            if (status >= 200 && status < 300) state = "connected";
+            else if (status === 401 || status === 403 || (status === 400 && /api key/i.test(message))) state = "rejected";
+            else return;
+            geminiCheck = { key, state };
+            updateApiKeyStatus();
+        }
+
+        // Lists one model: confirms the saved key works without sending any health data
+        async function testGeminiConnection() {
+            const key = getDeviceApiKey();
+            if (!key) return;
+            geminiCheck = { key, state: "checking" };
+            updateApiKeyStatus();
+            try {
+                const res = await fetch(GEMINI_ENDPOINT.replace(/interactions$/, "models?pageSize=1"), {
+                    headers: { "x-goog-api-key": key }
+                });
+                const data = await res.json().catch(() => ({}));
+                geminiCheck = { key, state: "unreachable" };
+                noteGeminiResponse(key, res.status, data);
+            } catch (err) {
+                geminiCheck = { key, state: "unreachable" };
+            }
+            updateApiKeyStatus();
+        }
+
         function updateApiKeyStatus() {
             const typed = document.getElementById("aiApiKey").value.trim();
             const saved = getDeviceApiKey();
-            const box = document.getElementById("apiKeyStatus");
             const unsaved = typed !== saved;
-            box.classList.toggle("saved", Boolean(saved) && !unsaved);
-            document.getElementById("apiKeyStatusText").textContent = unsaved
-                ? "Unsaved changes"
-                : saved ? "Key saved on this device only" : "No key saved on this device";
+            const state = unsaved ? "unsaved" : !saved ? "missing" : geminiCheck.key === saved ? geminiCheck.state : "saved";
+            const labels = {
+                unsaved: "Unsaved changes",
+                missing: "No key saved on this device",
+                saved: "Key saved on this device. Not tested yet.",
+                checking: "Checking connection...",
+                connected: "Connected to Gemini",
+                rejected: "Gemini rejected this key",
+                unreachable: "Could not reach Gemini. Try again."
+            };
+            const box = document.getElementById("apiKeyStatus");
+            box.classList.toggle("saved", state === "connected");
+            box.classList.toggle("rejected", state === "rejected");
+            document.getElementById("apiKeyStatusText").textContent = labels[state];
+            document.getElementById("testKeyBtn").disabled = !saved || unsaved || state === "checking";
         }
 
         function setApiKeyVisible(visible) {
@@ -3581,8 +3736,63 @@ ${item.summary}
             safeSetString("gurocare_sidebar_collapsed", collapsed ? "1" : "0");
         }
 
+        function syncInert() {
+            const blocked = Boolean(document.querySelector(".auth-overlay.open, .modal-bg.open"));
+            document.querySelector(".app-nav").inert = blocked;
+            document.querySelector(".app-main").inert = blocked;
+        }
+
+        function openLangSheet() {
+            document.getElementById("langSheet").classList.add("open");
+        }
+
+        function closeLangSheet() {
+            document.getElementById("langSheet").classList.remove("open");
+        }
+
+        // Bottom sheets: block the screen behind, and close on a tap outside or a language choice
+        document.querySelectorAll(".modal-bg").forEach(sheet => {
+            new MutationObserver(syncInert).observe(sheet, { attributes: true, attributeFilter: ["class"] });
+            sheet.addEventListener("click", (e) => {
+                if (sheet.id === "langSheet" && e.target.closest(".lang-btn")) closeLangSheet();
+                if (e.target !== sheet) return;
+                if (sheet.id === "langSheet") closeLangSheet();
+                else if (sheet.id === "summaryModal") closeModal();
+                else if (sheet.id === "confirmModal") closeConfirmModal();
+                else closeDeleteAccountModal();
+            });
+        });
+
+        // Keyboard-aware layout: fit the app to the visible area and keep the focused field on screen
+        const viewportBase = { width: 0, height: 0 };
+
+        function handleViewport() {
+            const vv = window.visualViewport;
+            if (!vv || Math.abs(vv.scale - 1) > 0.01) return; // leave pinch zoom alone
+            if (vv.width !== viewportBase.width) Object.assign(viewportBase, { width: vv.width, height: 0 });
+            viewportBase.height = Math.max(viewportBase.height, vv.height);
+
+            const field = document.activeElement;
+            const typing = Boolean(field && field.matches("input:not([type=checkbox]), textarea"));
+            const open = typing && viewportBase.height - vv.height > 150;
+            const shell = document.querySelector(".app-shell");
+            shell.classList.toggle("kb-open", open);
+            shell.style.height = open ? `${vv.height}px` : "";
+            if (open) {
+                window.scrollTo(0, 0);
+                field.scrollIntoView({ block: "center" });
+                const box = document.getElementById("chatBox");
+                if (field.id === "chatInput") box.scrollTop = box.scrollHeight;
+            }
+        }
+
+        if (window.visualViewport) window.visualViewport.addEventListener("resize", handleViewport);
+        document.addEventListener("focusin", handleViewport);
+        document.addEventListener("focusout", () => setTimeout(handleViewport, 100));
+
         document.addEventListener("keydown", (e) => {
             if (e.key !== "Escape") return;
+            closeLangSheet();
             closeModal();
             closeConfirmModal();
             closeDeleteAccountModal(); // ignored while a deletion is running
@@ -3590,6 +3800,7 @@ ${item.summary}
 
         // Init
         setSidebarCollapsed(safeGetString("gurocare_sidebar_collapsed", window.innerWidth < 1024 ? "1" : "0") === "1");
+        document.querySelector(".app-shell").dataset.view = "home";
         initApp();
     </script>
 </body>
